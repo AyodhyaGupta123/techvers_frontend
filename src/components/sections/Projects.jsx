@@ -40,25 +40,25 @@ const projects = [
     title: "LeadBot — WhatsApp AI Agent",
     desc: "Intelligent WhatsApp automation bot handling 500+ daily conversations and qualification flows.",
     stack: ["Node.js", "Twilio API", "GPT-4", "Redis"],
-    img: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=900&auto=format&fit=crop",
-    link: "https://leadbot.ai/"
+    img: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aG90ZWwlMjByb29tfGVufDB8fDB8fHww",
+    link: "https://hotelthegalaxy.in"
   },
   {
-    tag: "Legal Tech", year: "2024",
-    title: "AI Legal Software — Enterprise Solution",
-    desc: "AI-powered enterprise legal software for case management, automated drafting, and real-time court tracking.",
+    tag: "E-commerce", year: "2023",
+    title: "Eagleincensesticks — International Export",
+    desc: "AI-powered e-commerce platform for international trade and export management.",
     stack: ["React", "Node.js", "Express", "MongoDB", "AI APIs"],
-    img: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=900&auto=format&fit=crop",
-    link: "https://www.legaltech.com/"
+    img: "https://res.cloudinary.com/dflevy9ms/image/upload/v1784637947/eagle/products/vo5cw0saymmlvikgha2u.png",
+    link: "https://eagleincensesticks.com/"
   },
-  // {
-  //   tag: "AI Chatbot", year: "2025",
-  //   title: "NexusAI — Customer Support Bot",
-  //   desc: "Enterprise-grade AI chatbot trained on company knowledge base, reducing support ticket volume by 70%.",
-  //   stack: ["LangChain", "FastAPI", "Pinecone", "Claude API"],
-  //   img: "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=900&auto=format&fit=crop",
-  //   link: "https://nexusai.com/"
-  // },
+ {
+    tag: "Cinfy.co", year: "2025",
+    title: "Cinfy.co — Complete CRM & ERP Solution",
+    desc: "Custom CRM & lead-generation infrastructure to attract, capture, nurture, and convert leads at scale — replacing scattered spreadsheets with one connected system for sales, pipeline, and business operations.",
+    stack: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    img: "https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGNybSUyMHNvZnR3YXJlJTIwdGVjaHxlbnwwfHwwfHx8MA%3D%3D",
+    link: "https://cinfy.co/"
+  },
 ];
 
 import { ArrowUpRight } from "lucide-react";

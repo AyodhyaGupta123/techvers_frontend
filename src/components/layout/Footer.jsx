@@ -26,7 +26,15 @@ const resources = [
   { label: "Privacy Policy", href: "#" },
 ];
 
-const offices = ["Bhopal", "Indore", "Ranchi", "Gorakhpur", "Jhansi", "Patna", "Nepal"];
+const offices = [
+  { name: "Bhopal", flag: "🇮🇳" },
+  { name: "Indore", flag: "🇮🇳" },
+  { name: "Ranchi", flag: "🇮🇳" },
+  { name: "Gorakhpur", flag: "🇮🇳" },
+  { name: "Jhansi", flag: "🇮🇳" },
+  { name: "Patna", flag: "🇮🇳" },
+  { name: "Nepal", flag: "🇳🇵" },
+];
 
 export default function Footer() {
   return (
@@ -104,21 +112,45 @@ export default function Footer() {
                 official@techvers.in
               </li>
             </ul>
-            <div className="mt-7">
-              <div className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-[0.2em] text-foreground">
-                <MapPin size={16} style={{ color: "oklch(0.82 0.15 200)" }} />
-                Global Services
-              </div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {offices.map((o) => (
-                  <span
-                    key={o}
-                    className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground"
-                  >
-                    <span style={{ color: "oklch(0.82 0.15 200)" }}>IN</span>&nbsp; {o}
+          </div>
+        </div>
+
+        {/* Global Services — interactive auto-scrolling marquee */}
+        <div className="border-t border-white/10 pt-8">
+          <div className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-[0.2em] text-foreground">
+            <MapPin size={16} style={{ color: "oklch(0.82 0.15 200)" }} />
+            Global Services
+          </div>
+          <div className="group relative mt-5 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+            <style>{`
+              @keyframes footer-marquee {
+                from { transform: translateX(0); }
+                to { transform: translateX(-50%); }
+              }
+            `}</style>
+            <div
+              className="flex w-max gap-3 group-hover:[animation-play-state:paused]"
+              style={{ animation: "footer-marquee 22s linear infinite" }}
+            >
+              {[...offices, ...offices].map((o, i) => (
+                <span
+                  key={`${o.name}-${i}`}
+                  className="flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:border-white/25 hover:bg-white/[0.07] hover:text-foreground"
+                >
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span
+                      className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60"
+                      style={{ background: "oklch(0.82 0.15 200)" }}
+                    />
+                    <span
+                      className="relative inline-flex h-1.5 w-1.5 rounded-full"
+                      style={{ background: "oklch(0.82 0.15 200)" }}
+                    />
                   </span>
-                ))}
-              </div>
+                  <span className="text-sm not-italic">{o.flag}</span>
+                  {o.name}
+                </span>
+              ))}
             </div>
           </div>
         </div>

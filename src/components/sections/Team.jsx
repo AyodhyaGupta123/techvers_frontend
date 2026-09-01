@@ -36,19 +36,28 @@ const team = [
     role: "Video-Editor",
     badge: "Video-Editor",
     badgeColor: "oklch(0.65 0.20 250)",
-    tags: ["LLM", "RAG", "Automation"],
+    tags: ["Premiere Pro", "After Effects", "DaVinci Resolve"],
     img: "/images/team/img5.jpeg",
     expertise: "3+ years"
   },
-  // {
-  //   name: "Himanshu Chaurasia",
-  //   role: "AI Engineering Lead",
-  //   badge: "Director",
-  //   badgeColor: "oklch(0.65 0.20 250)",
-  //   tags: ["LLM", "RAG", "Automation"],
-  //   img: "/images/team/img4.jpg",
-  //   expertise: "10+ years"
-  // },
+  {
+    name: "Ravi Pandey",
+    role: "Cyber Security & Forensics Expert",
+    badge: "Director",
+    badgeColor: "oklch(0.65 0.20 250)",
+    tags: ["Cyber Forensics", "VAPT & Audit", "Compliance"],
+    img: "/images/team/img4.png",
+    expertise: "6+ years"
+  },
+  {
+    name: "Yash Sahu",
+    role: "Professional Video Editor & Content Creator",
+    badge: "Video-Editor",
+    badgeColor: "oklch(0.75 0.18 65)",
+    tags: ["Video Editing", "Content Creation", "Storytelling"],
+    img: "/images/team/img5.png",
+    expertise: "7+ years"
+  },
 ];
 
 export default function Team() {

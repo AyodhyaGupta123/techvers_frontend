@@ -27,13 +27,17 @@ export default function Navbar() {
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-50"
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? "border-b border-white/10 bg-background/80 backdrop-blur-2xl shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]"
+          : "bg-transparent"
+      }`}
     >
       <div
         className={`mx-auto flex items-center justify-between transition-all duration-500 ${
           scrolled
-            ? "max-w-7xl mt-4 px-5 sm:px-7 py-3"
-            : "max-w-[1400px] mt-0 px-6 sm:px-10 py-5"
+            ? "max-w-7xl px-5 sm:px-7 py-3"
+            : "max-w-[1400px] px-6 sm:px-10 py-5"
         }`}
       >
         {/* Logo */}
