@@ -58,18 +58,18 @@ const team = [
     expertise: "6+ Years",
     highlight: "Information Security & Forensics Specialist"
   },
-  {
-    name: "Yash Sahu",
-    role: "Professional Video Editor & Content Creator",
-    badge: "Video-Editor",
-    badgeColor: "oklch(0.75 0.18 65)",
-    category: "Creative Media",
-    tags: ["Video Editing", "Content Production", "Visual Storytelling", "Brand Marketing"],
-    bio: "Crafting engaging visual stories, high-retention digital media, and cutting-edge post-production workflows that elevate brand presence, audience engagement, and digital marketing outreach across high-scale channels.",
-    img: "images/team/img5.png",
-    expertise: "7+ Years",
-    highlight: "Senior Media Producer & Storyteller"
-  },
+  // {
+  //   name: "Yash Sahu",
+  //   role: "Professional Video Editor & Content Creator",
+  //   badge: "Video-Editor",
+  //   badgeColor: "oklch(0.75 0.18 65)",
+  //   category: "Creative Media",
+  //   tags: ["Video Editing", "Content Production", "Visual Storytelling", "Brand Marketing"],
+  //   bio: "Crafting engaging visual stories, high-retention digital media, and cutting-edge post-production workflows that elevate brand presence, audience engagement, and digital marketing outreach across high-scale channels.",
+  //   img: "images/team/img5.png",
+  //   expertise: "7+ Years",
+  //   highlight: "Senior Media Producer & Storyteller"
+  // },
   {
     name: "Vansh Sahu",
     role: "Video Editor",
