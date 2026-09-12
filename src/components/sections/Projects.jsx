@@ -7,7 +7,7 @@ const projects = [
     title: "Kat-Forever — E-Commerce App/Website",
     desc: "Full-featured iOS & Android shopping app with real-time inventory, payments, and personalized discovery.",
     stack: ["React.js", "React Native", "Node.js", "MongoDB", "Stripe/Razorpay"],
-    img: "/images/projects/img1.png",
+    img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80",
     link: "https://www.katforever.in/"
   },
   {
@@ -32,7 +32,7 @@ const projects = [
   title: "Get Your Lawyers — AI-Powered Legal Workflow Platform",
   desc: "Enterprise legal management platform helping law firms and legal teams manage litigation, contracts, case repositories, hearings, and compliance workflows through AI-powered automation.",
   stack: ["React", "Node.js", "AI", "Case Management", "Legal Workflow"],
-  img: "/images/projects/img4.png",
+  img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80",
   link: "https://www.getyourlawyers.com/"
 },
   {
@@ -134,7 +134,7 @@ export default function Projects() {
 
       <div className="mt-14 flex justify-center">
         <a
-          href="#contact"
+          href="/contact"
           className="btn-cyan inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition hover:-translate-y-0.5"
         >
           View All Projects <ArrowUpRight size={16} />

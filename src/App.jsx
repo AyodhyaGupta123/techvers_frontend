@@ -1,9 +1,18 @@
-import React, { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { initGA, trackPageView } from "./utils/analytics";
 
-import HomePage from "./pages/HomePage";
 import Layout from "./components/layout/Layout";
+
+const HomePage = lazy(() => import("./pages/HomePage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage"));
+const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
+const ProcessPage = lazy(() => import("./pages/ProcessPage"));
+const TeamPage = lazy(() => import("./pages/TeamPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
+const CaseStudiesPage = lazy(() => import("./pages/CaseStudiesPage"));
 
 function AnalyticsTracker() {
   const location = useLocation();
@@ -25,11 +34,21 @@ const App = () => {
   return (
     <>
       <AnalyticsTracker />
-      <Routes>
-        <Route element={<Layout />}>
+      <Suspense fallback={<div className="grid min-h-[60vh] place-items-center text-sm text-muted-foreground">Loading TechVers...</div>}>
+        <Routes>
+          <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
-        </Route>
-      </Routes>
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:slug" element={<ServiceDetailPage />} />
+          <Route path="/work" element={<ProjectsPage />} />
+          <Route path="/case-studies" element={<CaseStudiesPage />} />
+          <Route path="/process" element={<ProcessPage />} />
+          <Route path="/team" element={<TeamPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </>
   );
 };

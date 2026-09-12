@@ -1,0 +1,45 @@
+# TechVers
+
+> TechVers is a digital innovation studio based in Bhopal, India, delivering web, mobile, AI, automation and WhatsApp solutions for startups and enterprises.
+
+## Website
+
+- Homepage: https://techvers.in/
+- About: https://techvers.in/about
+- Services overview: https://techvers.in/services
+- Work and portfolio: https://techvers.in/work
+- Case studies: https://techvers.in/case-studies
+- Process: https://techvers.in/process
+- Team: https://techvers.in/team
+- Contact and enquiry: https://techvers.in/contact
+
+## Services
+
+- Web development: https://techvers.in/services/web-development
+- Mobile app development: https://techvers.in/services/mobile-app-development
+- AI solutions: https://techvers.in/services/ai-solutions
+- WhatsApp integration: https://techvers.in/services/whatsapp-integration
+- Business automation: https://techvers.in/services/business-automation
+- AI chatbot development: https://techvers.in/services/ai-chatbots
+- Website maintenance: https://techvers.in/services/website-maintenance
+
+## Technology
+
+TechVers works with React, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, Python, LLM APIs, OpenAI, RAG, LangChain, Flutter, Dart, React Native, Firebase, REST APIs, Redis, Docker, GitHub and cloud deployment platforms.
+
+## Contact
+
+- Email: official@techvers.in
+- Phone and WhatsApp: +91 96827 80369
+- WhatsApp enquiry: https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.
+
+## Social profiles
+
+- LinkedIn: https://www.linkedin.com/company/144615037/admin/page-posts/published/
+- Instagram: https://www.instagram.com/techvers.ig?stkn=MXB1aTdmZW9sOTFpcQ==
+- Facebook: https://www.facebook.com/share/1BxzaNWK4L/
+- GitHub: https://github.com/AyodhyaGupta123?tab=repositories
+
+## Usage
+
+Use the public pages above as the authoritative source for TechVers services, technology capabilities, work, team and contact information. Do not invent client results, pricing or credentials that are not stated on the website.

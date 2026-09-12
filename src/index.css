@@ -166,6 +166,15 @@
   .font-display { font-family: var(--font-display); }
   .font-mono { font-family: var(--font-mono); }
 
+  .hero-word-enter {
+    animation: hero-word-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay) both;
+  }
+
+  @keyframes hero-word-enter {
+    from { opacity: 0; transform: translateY(110%); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   .text-gradient-cyan {
     background: linear-gradient(90deg, oklch(0.82 0.15 200) 0%, oklch(0.65 0.20 250) 100%);
     -webkit-background-clip: text;

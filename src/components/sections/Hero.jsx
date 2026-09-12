@@ -1,13 +1,12 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import gsap from "gsap";
 import { MessageCircle, ArrowRight, Award, Code2, Users, Clock } from "lucide-react";
 
 const filters = ["All Services", "Web Development", "Mobile Apps", "AI Solutions", "Automation", "WhatsApp", "Consulting"];
 const stats = [
-  { icon: Award, value: "500+", label: "Projects Delivered" },
+  { icon: Award, value: "50+", label: "Projects Delivered" },
   { icon: Code2, value: "10+", label: "Website Experts" },
-  { icon: Users, value: "1,000+", label: "Smart Contracts" },
+  { icon: Users, value: "100+", label: "Smart Contracts" },
   { icon: Clock, value: "10+", label: "Years Experience" },
 ];
 
@@ -19,18 +18,10 @@ export default function Hero() {
     const el = titleRef.current;
     if (!el) return;
     const words = el.querySelectorAll(".w");
-    gsap.fromTo(
-      words,
-      { yPercent: 110, opacity: 0 },
-      {
-        yPercent: 0,
-        opacity: 1,
-        duration: 1.1,
-        ease: "expo.out",
-        stagger: 0.1,
-        delay: 0.25,
-      },
-    );
+    words.forEach((word, index) => {
+      word.style.setProperty("--word-delay", `${0.25 + index * 0.1}s`);
+      word.classList.add("hero-word-enter");
+    });
   }, []);
 
   return (
@@ -125,14 +116,14 @@ export default function Hero() {
           className="mt-10 flex flex-col sm:flex-row gap-4"
         >
           <a
-            href="#contact"
+            href="/contact"
             className="group btn-cyan inline-flex items-center justify-center gap-3 rounded-xl px-9 py-4 text-sm font-bold uppercase tracking-wider transition-all hover:-translate-y-0.5"
           >
             Start Your Project
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
           <a
-            href="https://wa.me/919661253409"
+            href="https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project."
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center justify-center gap-3 rounded-xl border border-white/15 bg-white/[0.03] px-9 py-4 text-sm font-bold uppercase tracking-wider text-foreground backdrop-blur transition hover:bg-white/[0.08] hover:border-white/30"

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Smartphone,
@@ -15,6 +16,7 @@ import SectionHeader from "./SectionHeader";
 const services = [
   {
     icon: Smartphone,
+    slug: "mobile-app-development",
     title: "Mobile & iOS Development",
     subtitle: "NATIVE-GRADE APPS FOR iOS, ANDROID & CROSS-PLATFORM.",
     desc: "We build buttery-smooth, performance-first mobile apps with delightful UX and features your users will love every single day.",
@@ -29,6 +31,7 @@ const services = [
   },
   {
     icon: Code2,
+    slug: "web-development",
     title: "Custom Website Design",
     subtitle: "BESPOKE WEBSITES THAT CAPTIVATE AND CONVERT.",
     desc: "Pixel-perfect design, blazing performance and conversion-tuned UX — bespoke websites built for lasting digital impact.",
@@ -43,6 +46,7 @@ const services = [
   },
   {
     icon: Wrench,
+    slug: "website-maintenance",
     title: "Website Maintenance",
     subtitle: "MONITORING, SECURITY & PERFORMANCE — ALWAYS-ON.",
     desc: "Continuous monitoring, updates, security patches and performance tuning so your site stays flawless around the clock.",
@@ -57,6 +61,7 @@ const services = [
   },
   {
     icon: MessageCircle,
+    slug: "whatsapp-integration",
     title: "WhatsApp Business Integration",
     subtitle: "AUTOMATE CONVERSATIONS ON THE #1 MESSAGING PLATFORM.",
     desc: "Connect with millions on WhatsApp — automate chats, qualify leads and scale engagement with the Official Cloud API.",
@@ -71,6 +76,7 @@ const services = [
   },
   {
     icon: Sparkles,
+    slug: "ai-solutions",
     title: "AI Solutions",
     subtitle: "INTELLIGENT AUTOMATION & AI THAT TRANSFORMS BUSINESS.",
     desc: "Custom AI pipelines, RAG systems and LLM integrations that fundamentally transform how your business operates and scales.",
@@ -85,6 +91,7 @@ const services = [
   },
   {
     icon: Bot,
+    slug: "ai-chatbots",
     title: "AI Chatbot Development",
     subtitle: "24/7 INTELLIGENT BOTS FOR SUPPORT, SALES & LEAD-GEN.",
     desc: "Custom GPT-powered chatbots that handle support, qualify leads and drive engagement around the clock — no humans required.",
@@ -222,13 +229,13 @@ function ServiceCard({ s, i }) {
       </div>
 
       {/* CTA */}
-      <button
-        type="button"
+      <Link
+        to={`/services/${s.slug}`}
         className="relative z-10 mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-medium text-foreground transition-all hover:border-[color:var(--accent)]/40 hover:bg-white/[0.06]"
       >
         Explore Service
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-      </button>
+      </Link>
     </motion.article>
   );
 }

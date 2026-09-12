@@ -1,19 +1,18 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Hexagon } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const links = [
-  { label: "Home", href: "#top" },
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#projects" },
-  { label: "Process", href: "#process" },
-  { label: "Team", href: "#team" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Process", href: "/process" },
+  { label: "Team", href: "/team" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#top");
+  const [active, setActive] = useState(window.location.pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -23,10 +22,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <motion.header
-      initial={{ y: -40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
           ? "border-b border-white/10 bg-background/80 backdrop-blur-2xl shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]"
@@ -41,9 +37,9 @@ export default function Navbar() {
         }`}
       >
         {/* Logo */}
-        <a href="#top" className="flex items-center gap-3 shrink-0">
+        <a href="/" className="flex items-center gap-3 shrink-0">
           <div className="grid h-12 w-40 place-items-center rounded-lg">
-            <img src="/techverse_logo.png" alt="techverse_logo" />
+            <img className="h-auto max-h-10 w-32 object-contain sm:w-40" src="/techverse_logo.png" alt="TechVers" />
           </div>
           {/* <div
             className="grid h-10 w-10 place-items-center rounded-lg border backdrop-blur"
@@ -77,11 +73,9 @@ export default function Navbar() {
                 className="relative rounded-full px-5 py-2 text-sm font-medium transition-colors"
               >
                 {isActive && (
-                  <motion.span
-                    layoutId="nav-pill"
+                  <span
                     className="absolute inset-0 rounded-full"
                     style={{ background: "linear-gradient(135deg, oklch(0.82 0.15 200), oklch(0.65 0.20 250))" }}
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
                 <span className={`relative z-10 ${isActive ? "text-white" : "text-muted-foreground hover:text-foreground"}`}>
@@ -94,7 +88,7 @@ export default function Navbar() {
 
         {/* CTA */}
         <a
-          href="#contact"
+          href="/contact"
           className={`hidden md:inline-flex items-center gap-2 rounded-full text-sm font-semibold text-white transition-all duration-500 ${
             scrolled
               ? "px-5 py-2.5 shadow-[0_8px_30px_-8px_oklch(0.65_0.20_250/0.55)] hover:shadow-[0_12px_40px_-6px_oklch(0.65_0.20_250/0.7)]"
@@ -114,27 +108,21 @@ export default function Navbar() {
         </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="md:hidden mx-4 mt-2 rounded-3xl border border-white/10 bg-background/95 backdrop-blur-2xl"
-          >
+      {open && (
+          <div className="md:hidden mx-4 mt-2 rounded-3xl border border-white/10 bg-background/95 backdrop-blur-2xl animate-in fade-in slide-in-from-top-2 duration-200">
             <div className="flex flex-col px-6 py-5 gap-1">
               {links.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
-                  onClick={() => setOpen(false)}
+                  onClick={() => { setOpen(false); setActive(l.href); }}
                   className="py-3 text-sm text-muted-foreground hover:text-foreground border-b border-white/5 last:border-0"
                 >
                   {l.label}
                 </a>
               ))}
               <a
-                href="#contact"
+                href="/contact"
                 onClick={() => setOpen(false)}
                 className="mt-3 inline-flex justify-center rounded-full px-5 py-3 text-sm font-semibold text-white"
                 style={{ background: "linear-gradient(135deg, oklch(0.82 0.15 200), oklch(0.65 0.20 250))" }}
@@ -142,9 +130,8 @@ export default function Navbar() {
                 Book a Demo
               </a>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+          </div>
+      )}
+    </header>
   );
 }

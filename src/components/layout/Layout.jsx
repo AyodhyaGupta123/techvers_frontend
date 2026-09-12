@@ -11,7 +11,7 @@ export default function Layout() {
     >
       <Navbar />
 
-      <main className="relative">
+      <main className="relative pt-20 sm:pt-24">
         <Outlet />
       </main>
 
