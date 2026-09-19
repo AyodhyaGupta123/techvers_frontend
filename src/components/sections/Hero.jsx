@@ -25,7 +25,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden pt-36 pb-20 bg-background">
+    <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden pt-24 pb-20 bg-background">
       {/* Animated grid background */}
       <div className="absolute inset-0 bg-grid opacity-60" />
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background to-transparent" />
@@ -116,10 +116,10 @@ export default function Hero() {
           className="mt-10 flex flex-col sm:flex-row gap-4"
         >
           <a
-            href="/contact"
+            href="/contact#contact"
             className="group btn-cyan inline-flex items-center justify-center gap-3 rounded-xl px-9 py-4 text-sm font-bold uppercase tracking-wider transition-all hover:-translate-y-0.5"
           >
-            Start Your Project
+            Book a Demo
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
           <a

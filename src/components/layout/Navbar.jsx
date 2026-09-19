@@ -7,6 +7,7 @@ const links = [
   { label: "Work", href: "/work" },
   { label: "Process", href: "/process" },
   { label: "Team", href: "/team" },
+  { label: "Leader", href: "/leader" },
 ];
 
 export default function Navbar() {
@@ -88,7 +89,7 @@ export default function Navbar() {
 
         {/* CTA */}
         <a
-          href="/contact"
+          href="/contact#contact"
           className={`hidden md:inline-flex items-center gap-2 rounded-full text-sm font-semibold text-white transition-all duration-500 ${
             scrolled
               ? "px-5 py-2.5 shadow-[0_8px_30px_-8px_oklch(0.65_0.20_250/0.55)] hover:shadow-[0_12px_40px_-6px_oklch(0.65_0.20_250/0.7)]"
@@ -122,7 +123,7 @@ export default function Navbar() {
                 </a>
               ))}
               <a
-                href="/contact"
+                href="/contact#contact"
                 onClick={() => setOpen(false)}
                 className="mt-3 inline-flex justify-center rounded-full px-5 py-3 text-sm font-semibold text-white"
                 style={{ background: "linear-gradient(135deg, oklch(0.82 0.15 200), oklch(0.65 0.20 250))" }}

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { initGA, trackPageView } from "./utils/analytics";
 
 import Layout from "./components/layout/Layout";
@@ -10,6 +10,7 @@ const ServicesPage = lazy(() => import("./pages/ServicesPage"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
 const ProcessPage = lazy(() => import("./pages/ProcessPage"));
 const TeamPage = lazy(() => import("./pages/TeamPage"));
+const LeaderPage = lazy(() => import("./pages/LeaderPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
 const CaseStudiesPage = lazy(() => import("./pages/CaseStudiesPage"));
@@ -45,6 +46,8 @@ const App = () => {
           <Route path="/case-studies" element={<CaseStudiesPage />} />
           <Route path="/process" element={<ProcessPage />} />
           <Route path="/team" element={<TeamPage />} />
+          <Route path="/leader" element={<LeaderPage />} />
+          <Route path="/locations" element={<Navigate to="/leader" replace />} />
           <Route path="/contact" element={<ContactPage />} />
           </Route>
         </Routes>

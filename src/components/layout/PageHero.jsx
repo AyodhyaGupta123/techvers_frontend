@@ -1,6 +1,6 @@
 export default function PageHero({ eyebrow, title, description, image, imageAlt, imageFit = "cover", children }) {
   return (
-    <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-10 lg:pb-24">
+    <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 pt-4 sm:px-8 sm:pt-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-10 lg:pb-24 lg:pt-10">
       <div>
         <span className="chip">{eyebrow}</span>
         <h1 className="mt-7 max-w-4xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">{title}</h1>

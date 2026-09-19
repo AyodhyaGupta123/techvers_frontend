@@ -92,7 +92,7 @@ export default function ServiceDetailPage() {
   return (
     <div className="relative overflow-hidden">
       <PageHero eyebrow={service.eyebrow} title={service.title} description={service.intro} image={serviceImage} imageAlt={`${service.eyebrow} project example`}>
-        <Link to="/contact" className="btn-cyan inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold">Plan your project <ArrowRight size={16} /></Link>
+        <Link to="/contact#contact" className="btn-cyan inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold">Book a Demo <ArrowRight size={16} /></Link>
         <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 text-sm font-bold"><MessageCircle size={16} /> Ask on WhatsApp</a>
       </PageHero>
 
@@ -129,7 +129,7 @@ export default function ServiceDetailPage() {
       <section className="border-t border-white/10 bg-white/[0.02] px-5 py-20 text-center sm:py-24">
         <span className="chip">Next step</span>
         <h2 className="mx-auto mt-6 max-w-3xl font-display text-3xl font-bold sm:text-5xl">Have a challenge this service can solve?</h2>
-        <Link to="/contact" className="btn-cyan mt-8 inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold">Start an enquiry <ArrowRight size={16} /></Link>
+        <Link to="/contact#contact" className="btn-cyan mt-8 inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold">Book a Demo <ArrowRight size={16} /></Link>
       </section>
     </div>
   );

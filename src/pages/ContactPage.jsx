@@ -1,25 +1,45 @@
 import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import CTA from "../components/sections/Cta";
-import PageHero from "../components/layout/PageHero";
 
 const whatsappUrl = "https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.";
 
 export default function ContactPage() {
   return (
-    <div className="pt-32">
-      <PageHero eyebrow="Contact TechVers" title="Have a product in mind?" description="Tell us what you are building, where you are stuck and what success looks like. We will reply with a clear next step." image="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80" imageAlt="Technology team collaborating on a digital product" />
-      <div className="mx-auto max-w-7xl px-6 pb-16"><div className="flex flex-wrap gap-4"><a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-cyan inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold"><MessageCircle size={17} /> WhatsApp us <ArrowUpRight size={16} /></a><a href="mailto:official@techvers.in" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 text-sm font-bold"><Mail size={17} /> Email the team</a></div></div>
-
-      <section className="border-y border-white/10 bg-white/[0.02] py-20">
-        <div className="mx-auto grid max-w-7xl gap-5 px-6 md:grid-cols-3">
-          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="rounded-2xl border border-white/10 bg-card/40 p-7"><MessageCircle className="text-cyan" /><h2 className="mt-5 font-display text-xl font-bold">WhatsApp</h2><p className="mt-2 text-sm text-muted-foreground">+91 96827 80369</p></a>
-          <a href="tel:+919682780369" className="rounded-2xl border border-white/10 bg-card/40 p-7"><Phone className="text-cyan" /><h2 className="mt-5 font-display text-xl font-bold">Call us</h2><p className="mt-2 text-sm text-muted-foreground">+91 96827 80369</p></a>
-          <a href="mailto:official@techvers.in" className="rounded-2xl border border-white/10 bg-card/40 p-7"><Mail className="text-cyan" /><h2 className="mt-5 font-display text-xl font-bold">Email</h2><p className="mt-2 text-sm text-muted-foreground">official@techvers.in</p></a>
+    <div className="pt-24 sm:pt-28 lg:pt-32">
+      <section className="mx-auto max-w-7xl px-5 pb-6 sm:px-8 lg:px-10">
+        <div className="rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,_oklch(0.82_0.15_200/0.12),_transparent_50%)] bg-white/[0.02] p-6 sm:p-8 lg:p-10">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <span className="chip">Contact TechVers</span>
+              <h1 className="mt-5 font-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
+                Book a <span className="text-gradient-cyan">demo</span> with our team.
+              </h1>
+              <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Tell us what you are building, where you are stuck and what success looks like. We will reply with a clear next step.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-cyan inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold">
+                <MessageCircle size={17} /> WhatsApp us
+              </a>
+              <a href="mailto:official@techvers.in" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.02] px-5 py-3 text-sm font-bold transition hover:border-cyan/50 hover:bg-white/[0.04]">
+                <Mail size={17} /> Email us
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
       <CTA />
+
+      <section className="border-y border-white/10 bg-white/[0.02] py-20">
+        <div className="mx-auto grid max-w-7xl gap-5 px-6 md:grid-cols-3">
+          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="rounded-2xl border border-white/10 bg-card/40 p-7 transition hover:-translate-y-1 hover:border-cyan/40 hover:bg-white/[0.04]"><MessageCircle className="text-cyan" /><h2 className="mt-5 font-display text-xl font-bold">WhatsApp</h2><p className="mt-2 text-sm text-muted-foreground">+91 96827 80369</p></a>
+          <a href="tel:+919682780369" className="rounded-2xl border border-white/10 bg-card/40 p-7 transition hover:-translate-y-1 hover:border-cyan/40 hover:bg-white/[0.04]"><Phone className="text-cyan" /><h2 className="mt-5 font-display text-xl font-bold">Call us</h2><p className="mt-2 text-sm text-muted-foreground">+91 96827 80369</p></a>
+          <a href="mailto:official@techvers.in" className="rounded-2xl border border-white/10 bg-card/40 p-7 transition hover:-translate-y-1 hover:border-cyan/40 hover:bg-white/[0.04]"><Mail className="text-cyan" /><h2 className="mt-5 font-display text-xl font-bold">Email</h2><p className="mt-2 text-sm text-muted-foreground">official@techvers.in</p></a>
+        </div>
+      </section>
 
       <section className="border-y border-white/10 bg-white/[0.02] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">

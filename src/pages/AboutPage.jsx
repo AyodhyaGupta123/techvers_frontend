@@ -23,7 +23,7 @@ export default function AboutPage() {
           <h1 className="mt-7 max-w-4xl font-display text-4xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">Technology with <span className="text-gradient-cyan">clarity and character.</span></h1>
           <p className="mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">TechVers is a digital innovation studio founded by Ayodhya Gupta. We help ambitious teams turn complex ideas into dependable web, mobile, AI and automation products.</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link to="/contact" className="btn-cyan inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold">Start a conversation <ArrowRight size={16} /></Link>
+            <Link to="/contact#contact" className="btn-cyan inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold">Book a Demo <ArrowRight size={16} /></Link>
             <Link to="/team" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 text-sm font-bold transition hover:border-cyan/50 hover:bg-white/[0.04]">Meet the team</Link>
           </div>
         </div>

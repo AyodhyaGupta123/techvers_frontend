@@ -66,7 +66,7 @@ export default function ProjectsPage() {
               </article>
             ))}
           </div>
-          <Link to="/contact" className="btn-cyan mt-10 inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold">Choose a stack for your product <ArrowRight size={16} /></Link>
+          <Link to="/contact#contact" className="btn-cyan mt-10 inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold">Book a Demo <ArrowRight size={16} /></Link>
         </div>
       </section>
     </div>
