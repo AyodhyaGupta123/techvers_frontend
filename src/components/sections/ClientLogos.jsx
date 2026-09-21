@@ -15,7 +15,7 @@ function LogoRow({ items, ariaHidden = false }) {
       {items.map((client) => (
         <div
           key={`${ariaHidden ? "copy" : "original"}-${client.name}`}
-          className="group flex h-20 min-w-52 items-center gap-3 rounded-xl border border-white/10 bg-white/2.5 px-5 transition-colors duration-300 hover:border-cyan/30 hover:bg-white/6"
+          className="group flex h-20 min-w-52 items-center gap-3  px-5 transition-colors duration-300 hover:border-cyan/30 hover:bg-white/6"
         >
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/15 font-display text-xs font-bold tracking-tight text-white/70 transition-colors group-hover:border-cyan group-hover:text-cyan">
             {client.mark}

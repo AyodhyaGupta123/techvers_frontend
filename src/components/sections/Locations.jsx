@@ -18,7 +18,7 @@ const offices = [
     type: "Regional Business Office",
     address: "TechVers Office, Kushinagar, Uttar Pradesh",
     note: "Focused on local collaborations, onboarding calls, and project discovery sessions.",
-    phone: "+91 84000 93561",
+    phone: "+91 92781 69372",
     email: "kushinagar@techvers.in",
     leader: "Developer Harshita Yadav",
     designation: "Wordpress & Woocommerce Expert | Managing Regional Operations",
@@ -69,11 +69,13 @@ export default function Locations() {
                 className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/40 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-cyan/40 hover:bg-white/4 sm:p-6"
               >
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-stretch">
-                  <img
-                    src={office.image}
-                    alt={`${office.leader}, ${office.designation} at TechVers`}
-                    className="h-48 w-full shrink-0 rounded-xl object-cover object-center sm:h-32 sm:w-28"
-                  />
+                  <div className="grid aspect-4/3 w-full shrink-0 place-items-center overflow-hidden rounded-xl border border-white/10 bg-black/20 sm:aspect-auto sm:h-32 sm:w-28">
+                    <img
+                      src={office.image}
+                      alt={`${office.leader}, ${office.designation} at TechVers`}
+                      className="h-full w-full object-contain object-center sm:object-cover"
+                    />
+                  </div>
                   <div className="flex min-w-0 flex-1 items-start gap-4">
                     <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/3 text-cyan">
                       <MapPin size={18} />

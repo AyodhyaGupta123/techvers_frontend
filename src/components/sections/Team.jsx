@@ -2,13 +2,6 @@ import { motion } from "framer-motion";
 import SectionHeader from "../sections/SectionHeader";
 import { Briefcase, Award, ShieldCheck, Users, Sparkles, ArrowRight } from "lucide-react";
 
-const stats = [
-  { label: "Combined Experience", value: "35+ Years", icon: Briefcase },
-  { label: "Enterprise Projects", value: "100+", icon: Award },
-  { label: "Security & Audits", value: "99.9%", icon: ShieldCheck },
-  { label: "Global Clients", value: "50+", icon: Users },
-];
-
 const team = [
   {
     name: "Dr. Kapil Chaturvedi",
@@ -113,29 +106,6 @@ export default function Team() {
           description="A multidisciplinary collective of visionary strategists, software architects, security experts, and creative directors united to build world-class digital futures."
         />
 
-        {/* Stats Bar for Increased Page Depth */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4"
-        >
-          {stats.map((stat, idx) => {
-            const Icon = stat.icon;
-            return (
-              <div key={idx} className="flex items-center gap-4 p-6 rounded-2xl border border-white/10 bg-card/30 backdrop-blur-sm">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                  <Icon size={22} />
-                </div>
-                <div>
-                  <div className="font-display text-2xl font-bold tracking-tight text-foreground">{stat.value}</div>
-                  <div className="text-xs text-muted-foreground font-medium uppercase tracking-wider">{stat.label}</div>
-                </div>
-              </div>
-            );
-          })}
-        </motion.div>
 
         {/* Team Grid */}
         <div className="mx-auto mt-20 grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
