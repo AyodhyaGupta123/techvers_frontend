@@ -236,12 +236,12 @@ export default function CTA() {
                 </div>
               </a>
               <a
-                href="tel:+919682780369"
+                href="tel:+919183079576"
                 onClick={() =>
                   trackEvent(
                     "Contact",
                     "Phone Click",
-                    "+919682780369"
+                    "+919183079576"
                   )
                 }
                 className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.025] p-5 hover:border-[oklch(0.65_0.20_250/0.5)] hover:bg-white/[0.04] transition-all"
@@ -260,7 +260,7 @@ export default function CTA() {
                     Direct Line
                   </div>
                   <div className="mt-1 font-display font-bold text-foreground text-sm">
-                    +91 96827 80369
+                    +91 91830 79576
                   </div>
                 </div>
               </a>

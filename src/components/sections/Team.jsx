@@ -26,23 +26,12 @@ const team = [
     img: "images/team/img2.jpeg",
     expertise: "4+ Years",
     highlight: "Founder & Chief Technological Architect"
-  },  
-  {
-    name: "Shubham Rai",
-    role: "Full-Stack AI Developer & Lead Manager",
-    badge: "Director",
-    badgeColor: "oklch(0.75 0.18 65)",
-    category: "Core Engineering",
-    tags: ["MERN Stack", "Next.js", "DevOps", "Cloud Infrastructure"],
-    bio: "Managing complex product lifecycles, full-stack enterprise applications, and cloud-native serverless deployments. Expert at streamlining modern framework tooling to deliver seamless, ultra-fast production platforms for global clients.",
-    img: "images/team/img3.jpg",
-    expertise: "3+ Years",
-    highlight: "Engineering Operations & Full-Stack Lead"
   },
+
   {
     name: "Ravi Pandey",
     role: "Cyber Security & Forensics Expert",
-    badge: "Director",
+    badge: "Cybersecurity Specialist",
     badgeColor: "oklch(0.65 0.20 250)",
     category: "Security & Compliance",
     tags: ["Cyber Forensics", "VAPT & Audit", "Network Security", "Compliance"],
@@ -86,6 +75,18 @@ const team = [
     img: "images/team/img6.png",
     expertise: "Care Health Insurance MNC",
     highlight: "Enterprise Mobile App Architect"
+  },
+    {
+    name: "Shubham Rai",
+    role: "Full-Stack AI Developer & Lead Manager",
+    badge: "Developer",
+    badgeColor: "oklch(0.75 0.18 65)",
+    category: "Core Engineering",
+    tags: ["MERN Stack", "Next.js", "DevOps", "Cloud Infrastructure"],
+    bio: "Managing complex product lifecycles, full-stack enterprise applications, and cloud-native serverless deployments. Expert at streamlining modern framework tooling to deliver seamless, ultra-fast production platforms for global clients.",
+    img: "images/team/img3.jpg",
+    expertise: "3+ Years",
+    highlight: "Engineering Operations & Full-Stack Lead"
   },
 ];
 
@@ -134,7 +135,7 @@ export default function Team() {
                       src={m.img}
                       alt={m.name}
                       loading="lazy"
-                      className="h-full w-full object-cover object-top grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                      className="h-full w-full object-cover object-top grayscale-0 transition-all duration-700 group-hover:scale-105 md:grayscale md:group-hover:grayscale-0"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
 

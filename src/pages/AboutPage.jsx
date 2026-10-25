@@ -1,4 +1,5 @@
-import { ArrowRight, CheckCircle2, ExternalLink, Target, Users } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, BrainCircuit, Check, Code2, Database, Smartphone, Target, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const values = [
@@ -14,42 +15,77 @@ const founderHighlights = [
   "Long-term technology partnerships",
 ];
 
+const technologyAreas = [
+  { icon: Code2, label: "Web products", stack: "React · Next.js · Node.js" },
+  { icon: Smartphone, label: "Mobile apps", stack: "Flutter · Dart · Firebase" },
+  { icon: BrainCircuit, label: "AI & automation", stack: "Python · AI APIs · RAG" },
+  { icon: Database, label: "Data platforms", stack: "MongoDB · PostgreSQL · REST APIs" },
+];
+
 export default function AboutPage() {
   return (
     <div className="relative overflow-hidden">
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-20 lg:px-10 lg:pb-28">
-        <div>
-          <span className="chip">About TechVers</span>
-          <h1 className="mt-7 max-w-4xl font-display text-4xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">Technology with <span className="text-gradient-cyan">clarity and character.</span></h1>
-          <p className="mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">TechVers is a digital innovation studio founded by Ayodhya Gupta. We help ambitious teams turn complex ideas into dependable web, mobile, AI and automation products.</p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link to="/contact#contact" className="btn-cyan inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold">Book a Demo <ArrowRight size={16} /></Link>
-            <Link to="/team" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 text-sm font-bold transition hover:border-cyan/50 hover:bg-white/[0.04]">Meet the team</Link>
-          </div>
+      <section className="relative isolate overflow-hidden border-b border-white/10 bg-white/1.5">
+        <div className="pointer-events-none absolute inset-0 bg-grid opacity-15" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-10 lg:pb-24 lg:pt-16">
+          <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: "easeOut" }}>
+            <p className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-cyan"><span className="h-px w-8 bg-cyan" /> About TechVers</p>
+            <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.04] sm:text-5xl lg:text-6xl">Technology with <span className="text-gradient-cyan">clarity and character.</span></h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">TechVers is a digital innovation studio founded by Ayodhya Gupta. We help ambitious teams turn complex ideas into dependable web, mobile, AI and automation products.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/contact#contact" className="btn-cyan inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-bold">Book a Demo <ArrowRight size={16} /></Link>
+              <Link to="/team" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-white/15 px-5 text-sm font-semibold transition-colors hover:border-cyan/50 hover:text-cyan">Meet the team</Link>
+            </div>
+          </motion.div>
+          <motion.div initial={{ opacity: 0, scale: 0.98, x: 16 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }} className="relative mx-auto w-full max-w-lg lg:ml-auto">
+            <div className="relative overflow-hidden rounded-xl border border-white/10 bg-card/50">
+              <img src="/images/team/img2.jpeg" alt="Ayodhya Gupta, Founder and Lead Engineer at TechVers" className="aspect-4/5 w-full object-cover object-center" fetchPriority="high" />
+              <div className="absolute inset-0 bg-linear-to-t from-background/85 via-transparent to-transparent" />
+              <div className="absolute inset-x-5 bottom-5 border-l-2 border-cyan bg-background/75 px-4 py-3 backdrop-blur-md">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">Founder &amp; Lead Engineer</p>
+                <p className="mt-1 font-display text-xl font-bold">Ayodhya Gupta</p>
+              </div>
+            </div>
+          </motion.div>
         </div>
-        <div className="relative mx-auto w-full max-w-md lg:ml-auto">
-          <div className="absolute -inset-5 rounded-[2rem] bg-cyan/10 blur-3xl" />
-          <div className="relative overflow-hidden rounded-[1.5rem] border border-white/15 bg-card/50 p-2 shadow-2xl">
-            <img src="images/team/img2.jpeg" alt="Ayodhya Gupta, Founder and Lead Engineer at TechVers" className="aspect-[4/5] w-full rounded-[1.1rem] object-cover object-center" />
-            <div className="absolute inset-x-6 bottom-6 rounded-xl border border-white/15 bg-background/80 p-4 backdrop-blur-xl"><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan">Founder spotlight</p><p className="mt-1 font-display text-lg font-bold">Ayodhya Gupta</p><p className="text-sm text-muted-foreground">Founder & Lead Engineer</p></div>
+      </section>
+
+      <section className="border-b border-white/10 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-10">
+          <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5 }}>
+            <p className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-cyan"><span className="h-px w-8 bg-cyan" /> Leadership</p>
+            <h2 className="mt-5 font-display text-3xl font-bold leading-tight sm:text-4xl">Meet the person behind the build.</h2>
+            <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">Ayodhya brings product thinking, engineering discipline and calm delivery leadership to every TechVers engagement.</p>
+          </motion.div>
+          <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: 0.08 }} className="border-l border-cyan/40 pl-5 sm:pl-8">
+            <div className="flex items-start gap-4"><div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-cyan/10 text-cyan"><Target size={20} /></div><div><h3 className="font-display text-xl font-bold sm:text-2xl">Ayodhya Gupta</h3><p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">Founder &amp; Lead Engineer</p></div></div>
+            <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">Ayodhya leads TechVers with a simple belief: good technology should make difficult work feel simpler. He works across product strategy, architecture and delivery to help teams launch useful software without losing sight of people, performance or maintainability.</p>
+            <div className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">{founderHighlights.map((item) => <div key={item} className="flex items-start gap-2 text-sm text-muted-foreground"><Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />{item}</div>)}</div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="border-b border-white/10 bg-white/2">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14 lg:px-10">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.45 }}>
+            <p className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-cyan"><span className="h-px w-8 bg-cyan" /> Technology in practice</p>
+            <h2 className="mt-5 font-display text-3xl font-bold leading-tight sm:text-4xl">The right tools, built around the problem.</h2>
+            <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">We combine proven platforms and emerging technologies to create software that is useful today and ready to evolve.</p>
+          </motion.div>
+          <div className="grid divide-y divide-white/10 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            {technologyAreas.map(({ icon: Icon, label, stack }, index) => (
+              <motion.div key={label} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.4, delay: index * 0.06 }} className={`flex gap-3 py-4 sm:px-5 sm:py-5 ${index > 1 ? "sm:border-t sm:border-white/10" : ""} ${index % 2 === 0 ? "sm:pl-0" : ""}`}>
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-cyan/20 bg-cyan/10 text-cyan"><Icon size={17} /></div>
+                <div className="min-w-0"><h3 className="text-sm font-semibold text-foreground">{label}</h3><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{stack}</p></div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-white/[0.02] py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:px-10">
-          <div><span className="chip">Leadership</span><h2 className="mt-6 font-display text-3xl font-bold leading-tight sm:text-5xl">Meet the person behind the build.</h2><p className="mt-5 leading-relaxed text-muted-foreground">Ayodhya brings product thinking, engineering discipline and calm delivery leadership to every TechVers engagement.</p><a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cyan hover:text-white"><ExternalLink size={16} /> Connect with Ayodhya</a></div>
-          <div className="rounded-2xl border border-white/10 bg-card/40 p-6 sm:p-8">
-            <div className="flex items-start gap-4"><div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-cyan/10 text-cyan"><Target size={22} /></div><div><h3 className="font-display text-2xl font-bold">Ayodhya Gupta</h3><p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-cyan">Founder & Lead Engineer</p></div></div>
-            <p className="mt-6 leading-relaxed text-muted-foreground">Ayodhya leads TechVers with a simple belief: good technology should make difficult work feel simpler. He works across product strategy, architecture and delivery to help teams launch useful software without losing sight of people, performance or maintainability.</p>
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">{founderHighlights.map((item) => <div key={item} className="flex items-start gap-2 text-sm text-muted-foreground"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />{item}</div>)}</div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
-        <div className="mb-12 flex items-end justify-between gap-6"><div><span className="chip">How we think</span><h2 className="mt-6 font-display text-3xl font-bold sm:text-5xl">Small team. Serious standards.</h2></div><Users className="hidden h-10 w-10 text-cyan sm:block" /></div>
-        <div className="grid gap-4 md:grid-cols-3">{values.map(([number, title, text]) => <article key={number} className="rounded-2xl border border-white/10 bg-card/40 p-6 sm:p-7"><span className="font-mono text-xs text-cyan">{number}</span><h3 className="mt-5 font-display text-xl font-bold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p></article>)}</div>
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }} className="mb-10 flex items-end justify-between gap-6 sm:mb-12"><div><p className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-cyan"><span className="h-px w-8 bg-cyan" /> How we think</p><h2 className="mt-5 font-display text-3xl font-bold sm:text-4xl">Small team. Serious standards.</h2></div><Users className="hidden h-9 w-9 text-cyan sm:block" /></motion.div>
+        <div className="grid divide-y divide-white/10 border-y border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">{values.map(([number, title, text], index) => <motion.article key={number} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.4, delay: index * 0.08 }} className="py-6 md:px-6 md:py-7 first:md:pl-0 last:md:pr-0"><span className="font-mono text-xs text-cyan">{number}</span><h3 className="mt-4 font-display text-xl font-bold">{title}</h3><p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">{text}</p></motion.article>)}</div>
       </section>
     </div>
   );

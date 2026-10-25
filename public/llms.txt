@@ -30,8 +30,8 @@ TechVers works with React, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, Py
 ## Contact
 
 - Email: official@techvers.in
-- Phone and WhatsApp: +91 96827 80369
-- WhatsApp enquiry: https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.
+- Phone and WhatsApp: +91 91830 79576
+- WhatsApp enquiry: https://wa.me/919183079576?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.
 
 ## Social profiles
 

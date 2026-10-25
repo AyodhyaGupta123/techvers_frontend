@@ -120,7 +120,7 @@ export default function Projects() {
                 src={p.img}
                 alt={p.title}
                 loading="lazy"
-                className="aspect-[16/10] w-full object-contain grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0"
+                className="aspect-[16/10] w-full object-contain grayscale-0 transition-all duration-700 group-hover:scale-110 md:grayscale md:group-hover:grayscale-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
               <div

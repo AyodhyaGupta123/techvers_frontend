@@ -2,7 +2,7 @@ import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import CTA from "../components/sections/Cta";
 
-const whatsappUrl = "https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.";
+const whatsappUrl = "https://wa.me/919183079576?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.";
 
 export default function ContactPage() {
   return (
@@ -35,8 +35,8 @@ export default function ContactPage() {
 
       <section className="border-y border-white/10 bg-white/[0.02] py-20">
         <div className="mx-auto grid max-w-7xl gap-5 px-6 md:grid-cols-3">
-          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="rounded-2xl border border-white/10 bg-card/40 p-7 transition hover:-translate-y-1 hover:border-cyan/40 hover:bg-white/[0.04]"><MessageCircle className="text-cyan" /><h2 className="mt-5 font-display text-xl font-bold">WhatsApp</h2><p className="mt-2 text-sm text-muted-foreground">+91 96827 80369</p></a>
-          <a href="tel:+919682780369" className="rounded-2xl border border-white/10 bg-card/40 p-7 transition hover:-translate-y-1 hover:border-cyan/40 hover:bg-white/[0.04]"><Phone className="text-cyan" /><h2 className="mt-5 font-display text-xl font-bold">Call us</h2><p className="mt-2 text-sm text-muted-foreground">+91 96827 80369</p></a>
+          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="rounded-2xl border border-white/10 bg-card/40 p-7 transition hover:-translate-y-1 hover:border-cyan/40 hover:bg-white/[0.04]"><MessageCircle className="text-cyan" /><h2 className="mt-5 font-display text-xl font-bold">WhatsApp</h2><p className="mt-2 text-sm text-muted-foreground">+91 91830 79576</p></a>
+          <a href="tel:+919183079576" className="rounded-2xl border border-white/10 bg-card/40 p-7 transition hover:-translate-y-1 hover:border-cyan/40 hover:bg-white/[0.04]"><Phone className="text-cyan" /><h2 className="mt-5 font-display text-xl font-bold">Call us</h2><p className="mt-2 text-sm text-muted-foreground">+91 91830 79576</p></a>
           <a href="mailto:official@techvers.in" className="rounded-2xl border border-white/10 bg-card/40 p-7 transition hover:-translate-y-1 hover:border-cyan/40 hover:bg-white/[0.04]"><Mail className="text-cyan" /><h2 className="mt-5 font-display text-xl font-bold">Email</h2><p className="mt-2 text-sm text-muted-foreground">official@techvers.in</p></a>
         </div>
       </section>

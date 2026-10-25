@@ -123,7 +123,7 @@ export default function Hero() {
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
           <a
-            href="https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project."
+            href="https://wa.me/919183079576?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project."
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center justify-center gap-3 rounded-xl border border-white/15 bg-white/[0.03] px-9 py-4 text-sm font-bold uppercase tracking-wider text-foreground backdrop-blur transition hover:bg-white/[0.08] hover:border-white/30"

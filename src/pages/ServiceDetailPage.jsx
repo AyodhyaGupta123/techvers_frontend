@@ -2,7 +2,7 @@ import { ArrowRight, CheckCircle2, Code2, Layers3, MessageCircle, ShieldCheck, S
 import { Link, useParams } from "react-router-dom";
 import PageHero from "../components/layout/PageHero";
 
-const whatsappUrl = "https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.";
+const whatsappUrl = "https://wa.me/919183079576?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.";
 
 const serviceDetails = {
   "web-development": {

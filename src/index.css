@@ -248,6 +248,22 @@
   }
   .animate-marquee { animation: marquee 35s linear infinite; }
 
+  .client-marquee-track:hover,
+  .client-marquee-track:focus-within {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .client-marquee-track {
+      animation: none;
+    }
+
+    #clients .relative.mt-9 {
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+  }
+
   @keyframes pulse-dot {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: .5; transform: scale(1.4); }

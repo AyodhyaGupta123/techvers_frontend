@@ -29,7 +29,7 @@ const socialLinks = [
   { label: "Instagram", href: "https://www.instagram.com/techvers.ig?stkn=MXB1aTdmZW9sOTFpcQ==", icon: FaInstagram },
   { label: "GitHub", href: "https://github.com/AyodhyaGupta123?tab=repositories", icon: FaGithub },
   { label: "Facebook", href: "https://www.facebook.com/share/1BxzaNWK4L/", icon: FaFacebookF },
-  { label: "WhatsApp", href: "https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.", icon: FaWhatsapp },
+  { label: "WhatsApp", href: "https://wa.me/919183079576?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.", icon: FaWhatsapp },
 ];
 
 export default function Footer() {
@@ -105,16 +105,16 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm">
               <li>
                 <a
-                  href="tel:+919682780369"
+                  href="tel:+919183079576"
                   className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors duration-200"
                 >
                   <Phone size={16} className="text-primary shrink-0" />
-                  <span>+91 96827 80369</span>
+                  <span>+91 91830 79576</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project."
+                  href="https://wa.me/919183079576?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project."
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors duration-200"

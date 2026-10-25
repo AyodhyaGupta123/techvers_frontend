@@ -1,5 +1,6 @@
 import Projects from "../components/sections/Projects";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, CheckCircle2, Compass, Layers3, Rocket } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/layout/PageHero";
 
@@ -26,24 +27,61 @@ const technologyGroups = [
   },
 ];
 
-const portfolioHighlights = [
-  ["Product discovery", "We clarify the audience, workflow and success measures before a screen or API is built.", "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=80"],
-  ["Engineering systems", "Our teams create maintainable frontends, secure APIs, integrations and data foundations.", "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80"],
-  ["Launch and growth", "After release, we use feedback, analytics and technical monitoring to keep improving the product.", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80"],
+const deliveryStages = [
+  {
+    number: "01",
+    icon: Compass,
+    title: "Get clear on the problem",
+    description: "Align on users, workflows, constraints and the outcome the product needs to support before implementation begins.",
+    output: "Scope · priorities · delivery plan",
+  },
+  {
+    number: "02",
+    icon: Layers3,
+    title: "Build for real use",
+    description: "Shape the experience, connect the right systems and develop a dependable product that works across its intended devices.",
+    output: "Interface · integrations · tested releases",
+  },
+  {
+    number: "03",
+    icon: Rocket,
+    title: "Launch and keep improving",
+    description: "Prepare the product for release, hand over the right context and use real feedback to guide what comes next.",
+    output: "Deployment · documentation · next steps",
+  },
 ];
 
 export default function ProjectsPage() {
   return (
     <div>
-      <PageHero eyebrow="Selected work" title="Products shipped into the real world." description="Explore platforms, mobile experiences, workflow systems and AI products built for teams that need technology to perform in the hands of real users." image="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" imageAlt="Software analytics dashboard representing TechVers portfolio work" />
+      <PageHero eyebrow="Selected work" title="Products shipped into the real world." description="Explore platforms, mobile experiences, workflow systems and AI products built for teams that need technology to perform in the hands of real users." image="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" imageAlt="Software analytics dashboard representing TechVers portfolio work">
+        <Link to="/contact#contact" className="btn-cyan inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold">Start a project <ArrowRight size={16} /></Link>
+        <a href="#projects" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-5 text-sm font-semibold transition-colors hover:border-cyan/50 hover:text-cyan">Explore projects</a>
+      </PageHero>
       <Projects />
-      <section className="border-y border-white/10 bg-white/[0.02] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="max-w-2xl"><span className="chip">How we create value</span><h2 className="mt-6 font-display text-3xl font-bold sm:text-5xl">A portfolio is more than a screenshot.</h2><p className="mt-5 leading-relaxed text-muted-foreground">Every successful delivery combines a clear product decision, thoughtful engineering and a team that stays close to the people using the software. These are the working principles behind the products we ship.</p></div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">{portfolioHighlights.map(([title, text, image]) => <article key={title} className="overflow-hidden rounded-2xl border border-white/10 bg-card/40"><img src={image} alt={title} loading="lazy" className="aspect-[16/9] w-full object-cover" /><div className="p-6"><h3 className="font-display text-xl font-bold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p></div></article>)}</div>
+      <section className="border-y border-white/10 bg-white/2">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }} className="mb-9 max-w-2xl sm:mb-12">
+            <p className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-cyan"><span className="h-px w-8 bg-cyan" /> From brief to release</p>
+            <h2 className="mt-5 font-display text-3xl font-bold sm:text-4xl">A clear path from challenge to product.</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">Each engagement is shaped around the product and the people using it. These are the practical steps that keep decisions visible from first conversation through launch.</p>
+          </motion.div>
+          <div className="grid border-y border-white/10 md:grid-cols-3 md:divide-x md:divide-white/10">
+            {deliveryStages.map(({ number, icon: Icon, title, description, output }, index) => (
+              <motion.article key={number} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.4, delay: index * 0.08 }} className="py-6 md:px-6 md:py-7 first:md:pl-0 last:md:pr-0">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-cyan">{number}</span>
+                  <Icon size={19} className="text-cyan" />
+                </div>
+                <h3 className="mt-5 font-display text-xl font-bold">{title}</h3>
+                <p className="mt-3 min-h-20 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                <p className="mt-5 border-t border-white/10 pt-4 font-mono text-[10px] uppercase leading-relaxed tracking-wide text-muted-foreground">{output}</p>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </section>
-      <section className="border-y border-white/10 bg-white/[0.02] py-20 sm:py-24">
+      <section className="border-y border-white/10 bg-white/2 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <span className="chip">Our technology stack</span>
@@ -57,7 +95,7 @@ export default function ProjectsPage() {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{group.description}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {group.tools.map((tool) => (
-                    <span key={tool} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <span key={tool} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/4 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                       <CheckCircle2 className="h-3.5 w-3.5 text-cyan" />
                       {tool}
                     </span>
