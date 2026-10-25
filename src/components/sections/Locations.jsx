@@ -10,7 +10,7 @@ const offices = [
     phone: "+91 91830 79576",
     email: "bhopal@techvers.in",
     leader: "Manoj Ahirwar",
-    designation: "Full-Stack AI Developer & Lead Manager",
+    designation: "Head Business Manager | Business Analytics",
     image: "/images/team/manoj.png",
     accent: "oklch(0.65 0.20 250)",
   },

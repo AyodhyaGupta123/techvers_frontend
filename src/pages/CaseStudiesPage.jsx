@@ -1,6 +1,8 @@
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, CheckCircle2, Layers3 } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/layout/PageHero";
+import Seo from "../components/Seo";
 
 const studies = [
   { client: "Care Health Insurance MNC", title: "A mobile-first insurance experience for dependable everyday service.", summary: "A Flutter delivery focused on clear journeys, reliable API integration and a polished experience across Android and iOS.", challenge: "Insurance products can feel complicated when users need clarity quickly. The experience needed to make important actions easy to find and dependable across devices.", approach: "We focused on mobile-first flows, reusable Flutter components, stable API states and clear feedback for loading, success and error scenarios.", outcome: "Cross-platform product delivery", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80", stack: ["Flutter", "Dart", "REST APIs", "Firebase"] },
@@ -11,5 +13,90 @@ const studies = [
 ];
 
 export default function CaseStudiesPage() {
-  return <div className="relative overflow-hidden"><PageHero eyebrow="Case studies" title="The thinking behind the work." description="A closer look at the product contexts, technology decisions and outcomes behind selected TechVers engagements." image="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80" imageAlt="Technology case study dashboard and analytics" /><section className="border-y border-white/10 bg-white/[0.02] py-20 sm:py-24"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10"><div className="grid gap-8">{studies.map((study, index) => <article key={study.client} className="overflow-hidden rounded-2xl border border-white/10 bg-card/40"><div className="grid lg:grid-cols-[0.8fr_1.2fr]"><div className="relative min-h-64 overflow-hidden"><img src={study.image} alt={`${study.client} project example`} loading="lazy" className="h-full w-full object-cover" /><span className="absolute left-5 top-5 rounded-full border border-cyan/30 bg-background/80 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-cyan">0{index + 1} / {study.client}</span></div><div className="p-6 sm:p-8 lg:p-10"><h2 className="font-display text-2xl font-bold leading-tight sm:text-3xl">{study.title}</h2><p className="mt-4 leading-relaxed text-muted-foreground">{study.summary}</p><div className="mt-8 grid gap-6 sm:grid-cols-2"><div><p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan">Challenge</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{study.challenge}</p></div><div><p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan">Approach</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{study.approach}</p></div></div><div className="mt-8 flex flex-col gap-5 border-t border-white/10 pt-5 sm:flex-row sm:items-end sm:justify-between"><div><p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Project focus</p><p className="mt-2 font-semibold">{study.outcome}</p></div><div className="flex flex-wrap gap-2">{study.stack.map((tool) => <span key={tool} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] text-muted-foreground"><CheckCircle2 className="h-3 w-3 text-cyan" />{tool}</span>)}</div></div></div></div></article>)}</div><Link to="/contact" className="btn-cyan mt-10 inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold">Discuss a similar challenge <ArrowRight size={16} /></Link></div></section><section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10"><div className="max-w-3xl"><span className="chip">What makes the work last</span><h2 className="mt-6 font-display text-3xl font-bold sm:text-5xl">Strong delivery is a product decision.</h2><p className="mt-5 leading-relaxed text-muted-foreground">The best case studies are not just about launch day. They are about choosing a clear scope, making the system understandable, preparing for change and helping the people who own the product after handover.</p></div><div className="mt-10 grid gap-4 md:grid-cols-3">{["Clarity before complexity", "Quality throughout delivery", "Ownership after launch"].map((item, index) => <div key={item} className="rounded-2xl border border-white/10 bg-card/40 p-6"><span className="font-mono text-xs text-cyan">0{index + 1}</span><h3 className="mt-5 font-display text-xl font-bold">{item}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">A practical principle that helps teams make better technology decisions with less friction.</p></div>)}</div></section></div>;
+  return (
+    <div className="relative overflow-hidden">
+      <Seo
+        title="Case Studies | TechVers Digital Products"
+        description="See how TechVers approaches product challenges across mobile, AI, legal technology, education, marketing, and architecture."
+        canonical="https://techvers.in/case-studies"
+      />
+      <PageHero
+        eyebrow="Case studies"
+        title="The thinking behind the work."
+        description="Explore the product challenges, delivery decisions and outcomes behind selected TechVers engagements. Each story shows how a clear problem becomes a useful digital product."
+        image="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80"
+        imageAlt="Technology case study dashboard and analytics"
+      >
+        <a href="#case-studies" className="btn-cyan inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold">
+          Explore case studies <ArrowRight size={16} />
+        </a>
+        <Link to="/contact#contact" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-5 text-sm font-semibold transition-colors hover:border-cyan/50 hover:text-cyan">
+          Discuss a project
+        </Link>
+      </PageHero>
+
+      <section id="case-studies" className="border-y border-white/10 bg-white/2">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
+          <div className="mb-9 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-cyan"><span className="h-px w-8 bg-cyan" /> Selected engagements</p>
+              <h2 className="mt-5 font-display text-3xl font-bold sm:text-4xl">Different challenges. Thoughtful delivery.</h2>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">A closer look at what each product needed and how the solution was shaped around it.</p>
+          </div>
+
+          <div className="space-y-5">
+            {studies.map((study, index) => (
+              <motion.article
+                key={study.client}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.45, delay: (index % 2) * 0.07 }}
+                className="grid overflow-hidden rounded-xl border border-white/10 bg-card/35 lg:grid-cols-[0.72fr_1.28fr]"
+              >
+                <div className="relative min-h-56 overflow-hidden bg-black/20 sm:min-h-64 lg:min-h-full">
+                  <img src={study.image} alt={`${study.client} project example`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]" />
+                  <div className="absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />
+                  <span className="absolute left-4 top-4 rounded-md border border-white/15 bg-background/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.13em] text-cyan backdrop-blur-sm">Case {String(index + 1).padStart(2, "0")}</span>
+                  <span className="absolute bottom-4 left-4 font-display text-lg font-semibold text-white">{study.client}</span>
+                </div>
+
+                <div className="p-5 sm:p-7 lg:p-9">
+                  <h3 className="max-w-3xl font-display text-2xl font-bold leading-tight sm:text-3xl">{study.title}</h3>
+                  <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{study.summary}</p>
+
+                  <div className="mt-7 grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">The challenge</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{study.challenge}</p>
+                    </div>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">Our approach</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{study.approach}</p>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex items-start gap-3 border-l-2 border-cyan/70 bg-cyan/4 px-4 py-3">
+                    <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-cyan" />
+                    <div><p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Outcome</p><p className="mt-1 text-sm font-semibold text-foreground">{study.outcome}</p></div>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-white/10 pt-5">
+                    <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground"><Layers3 size={13} className="text-cyan" /> Built with</span>
+                    {study.stack.map((technology) => <span key={technology} className="rounded-md border border-white/10 bg-white/3 px-2.5 py-1 font-mono text-[10px] text-muted-foreground">{technology}</span>)}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-14 sm:px-8 sm:py-16 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+        <div className="max-w-2xl"><p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">Your challenge could be next</p><h2 className="mt-3 font-display text-2xl font-bold sm:text-3xl">Let’s work out the right first step.</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">Tell us what your users need and what is getting in the way. We’ll help shape a practical path forward.</p></div>
+        <Link to="/contact#contact" className="btn-cyan inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-md px-5 text-sm font-bold lg:self-center">Talk to our team <ArrowRight size={16} /></Link>
+      </section>
+    </div>
+  );
 }

@@ -26,7 +26,7 @@ const resourceLinks = [
 
 const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/144615037/admin/page-posts/published", icon: FaLinkedinIn },
-  { label: "Instagram", href: "https://www.instagram.com/techvers.ig?stkn=MXB1aTdmZW9sOTFpcQ==", icon: FaInstagram },
+  { label: "Instagram", href: "https://www.instagram.com/techvers.in/", icon: FaInstagram },
   { label: "GitHub", href: "https://github.com/AyodhyaGupta123?tab=repositories", icon: FaGithub },
   { label: "Facebook", href: "https://www.facebook.com/share/1BxzaNWK4L/", icon: FaFacebookF },
   { label: "WhatsApp", href: "https://wa.me/919183079576?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.", icon: FaWhatsapp },

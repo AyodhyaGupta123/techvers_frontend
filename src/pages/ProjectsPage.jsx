@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Compass, Layers3, Rocket } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/layout/PageHero";
+import Seo from "../components/Seo";
 
 const technologyGroups = [
   {
@@ -54,6 +55,11 @@ const deliveryStages = [
 export default function ProjectsPage() {
   return (
     <div>
+      <Seo
+        title="Selected Work & Portfolio | TechVers"
+        description="Explore TechVers web, mobile, AI, commerce and SaaS projects, including the product decisions and technologies behind each delivery."
+        canonical="https://techvers.in/work"
+      />
       <PageHero eyebrow="Selected work" title="Products shipped into the real world." description="Explore platforms, mobile experiences, workflow systems and AI products built for teams that need technology to perform in the hands of real users." image="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" imageAlt="Software analytics dashboard representing TechVers portfolio work">
         <Link to="/contact#contact" className="btn-cyan inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold">Start a project <ArrowRight size={16} /></Link>
         <a href="#projects" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-5 text-sm font-semibold transition-colors hover:border-cyan/50 hover:text-cyan">Explore projects</a>
@@ -88,9 +94,16 @@ export default function ProjectsPage() {
             <h2 className="mt-6 font-display text-3xl font-bold leading-tight sm:text-5xl">The tools behind dependable digital products.</h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">We choose technology around the product requirement, not the trend cycle. Every stack is shaped for performance, security, maintainability and a clean path to future growth.</p>
           </div>
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {technologyGroups.map((group) => (
-              <article key={group.label} className="rounded-2xl border border-white/10 bg-card/40 p-6 sm:p-7">
+          <div className="mt-12 grid gap-x-8 md:grid-cols-2">
+            {technologyGroups.map((group, index) => (
+              <motion.article
+                key={group.label}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.4, delay: index * 0.07 }}
+                className="border-t border-white/10 py-6 first:md:pt-0 md:nth-2:border-t-0 md:nth-2:pt-0"
+              >
                 <h3 className="font-display text-xl font-bold">{group.label}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{group.description}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
@@ -101,7 +114,7 @@ export default function ProjectsPage() {
                     </span>
                   ))}
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
           <Link to="/contact#contact" className="btn-cyan mt-10 inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold">Book a Demo <ArrowRight size={16} /></Link>
