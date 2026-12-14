@@ -7,11 +7,10 @@ const offices = [
     type: "Operations & Client Office",
     address: "TechVers Office, Bhopal, Madhya Pradesh",
     note: "A hub for client engagement, planning workshops, and product alignment meetings.",
-    phone: "+91 91830 79576",
-    email: "bhopal@techvers.in",
-    leader: "Manoj Ahirwar",
-    designation: "Head Business Manager | Business Analytics",
-    image: "/images/team/manoj.png",
+    phone: "+91 9682780369",
+    leader: "Ayodhya Gupta",
+    designation: "Business Lead | Head of Operations",
+    image: "/images/team/img2.jpeg",
     accent: "oklch(0.65 0.20 250)",
   },
   {
@@ -19,7 +18,6 @@ const offices = [
     address: "TechVers Office, Gorakhpur, Uttar Pradesh",
     note: "For in-person strategy discussions, client meetings, and business consultations.",
     phone: "+91 70713 76520",
-    email: "gorakhpur@techvers.in",
     leader: "Er. Prabhakar Panday",
     designation: "Technical Lead & Managing Director",
     image: "/images/team/gorakhpur.png",
@@ -32,7 +30,6 @@ const offices = [
     address: "TechVers Office, Kushinagar, Uttar Pradesh",
     note: "Focused on local collaborations, onboarding calls, and project discovery sessions.",
     phone: "+91 92781 69372",
-    email: "kushinagar@techvers.in",
     leader: "Developer Harshita Yadav",
     designation: "Wordpress & Woocommerce Expert | Managing Regional Operations",
     image: "/images/team/kushinagar.png",
@@ -46,8 +43,8 @@ export default function Locations({ leaderPage = false }) {
     ? [
         {
           ...offices[0],
-          leader: "Manoj Ahirwar",
-          designation: "Head Business Manager | Business Analytics",
+          leader: "Ayodhya Gupta",
+          designation: "Business Lead | Head of Operations",
         },
         ...offices.slice(1),
       ]
@@ -88,7 +85,8 @@ export default function Locations({ leaderPage = false }) {
                 <img
                   src={featuredLeader.image}
                   alt={`${featuredLeader.leader}, ${featuredLeader.designation}`}
-                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                  style={featuredLeader.image.includes("img2.jpeg") ? { objectPosition: "50% 18%" } : undefined}
                   fetchPriority="high"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent sm:from-black/65 sm:via-black/5" />
@@ -145,7 +143,13 @@ export default function Locations({ leaderPage = false }) {
                     transition={{ duration: 0.45, delay: index * 0.1 }}
                     className="flex gap-4 rounded-xl border border-white/10 bg-card/25 p-5 transition-colors hover:border-cyan/30 sm:p-6"
                   >
-                    <img src={office.image} alt={office.leader} loading="lazy" className="h-20 w-20 shrink-0 rounded-lg object-cover sm:h-24 sm:w-24" />
+                    <img
+                      src={office.image}
+                      alt={office.leader}
+                      loading="lazy"
+                      className="h-20 w-20 shrink-0 rounded-lg object-cover sm:h-24 sm:w-24"
+                      style={office.image.includes("img2.jpeg") ? { objectPosition: "50% 18%" } : undefined}
+                    />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <h3 className="font-display text-lg font-bold">{office.city}</h3>
@@ -190,7 +194,12 @@ export default function Locations({ leaderPage = false }) {
                 >
                   <div className="flex flex-col gap-5 sm:flex-row sm:items-stretch">
                     <div className="grid aspect-4/3 w-full shrink-0 place-items-center overflow-hidden rounded-xl border border-white/10 bg-black/20 sm:aspect-auto sm:h-32 sm:w-28">
-                      <img src={office.image} alt={`${office.leader}, ${office.designation} at TechVers`} className="h-full w-full object-contain object-center sm:object-cover" />
+                      <img
+                        src={office.image}
+                        alt={`${office.leader}, ${office.designation} at TechVers`}
+                        className="h-full w-full object-contain sm:object-cover"
+                        style={office.image.includes("img2.jpeg") ? { objectPosition: "50% 18%" } : undefined}
+                      />
                     </div>
                     <div className="flex min-w-0 flex-1 items-start gap-4">
                       <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/3 text-cyan"><MapPin size={18} /></div>

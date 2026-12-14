@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import CTA from "../components/sections/Cta";
 import Seo from "../components/Seo";
 
-const whatsappUrl = "https://wa.me/919183079576?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.";
+const whatsappUrl = "https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.";
 
 const hiringOptions = [
   { icon: Code2, title: "Hire a developer", description: "Add web, backend or full-stack engineering capacity to your delivery." },
@@ -57,7 +57,7 @@ export default function ContactPage() {
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
           <div><p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">Prefer a direct line?</p><h2 className="mt-2 font-display text-xl font-bold">Choose how you’d like to reach us.</h2></div>
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-            <a href="tel:+919183079576" className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-cyan"><Phone size={15} className="text-cyan" />+91 91830 79576</a>
+            <a href="tel:+919682780369" className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-cyan"><Phone size={15} className="text-cyan" />+91 9682780369</a>
             <a href="mailto:official@techvers.in" className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-cyan"><Mail size={15} className="text-cyan" />official@techvers.in</a>
           </div>
         </div>

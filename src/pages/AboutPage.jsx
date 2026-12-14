@@ -39,7 +39,7 @@ export default function AboutPage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.98, x: 16 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }} className="relative mx-auto w-full max-w-lg lg:ml-auto">
             <div className="relative overflow-hidden rounded-xl border border-white/10 bg-card/50">
-              <img src="/images/team/img2.jpeg" alt="Ayodhya Gupta, Founder and Lead Engineer at TechVers" className="aspect-4/5 w-full object-cover object-center" fetchPriority="high" />
+              <img src="/images/team/img2.jpeg" alt="Ayodhya Gupta, Founder and Lead Engineer at TechVers" className="aspect-4/5 w-full object-cover" style={{ objectPosition: "50% 18%" }} fetchPriority="high" />
               <div className="absolute inset-0 bg-linear-to-t from-background/85 via-transparent to-transparent" />
               <div className="absolute inset-x-5 bottom-5 border-l-2 border-cyan bg-background/75 px-4 py-3 backdrop-blur-md">
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">Founder &amp; Lead Engineer</p>

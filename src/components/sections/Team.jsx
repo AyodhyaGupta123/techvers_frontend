@@ -135,7 +135,8 @@ export default function Team() {
                       src={m.img}
                       alt={m.name}
                       loading="lazy"
-                      className="h-full w-full object-cover object-top grayscale-0 transition-all duration-700 group-hover:scale-105 md:grayscale md:group-hover:grayscale-0"
+                      className="h-full w-full object-cover grayscale-0 transition-all duration-700 group-hover:scale-105 md:grayscale md:group-hover:grayscale-0"
+                      style={m.img.includes("img2.jpeg") ? { objectPosition: "50% 18%" } : { objectPosition: "50% 0%" }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
 
