@@ -18,8 +18,6 @@ export default function ServicesPage() {
         eyebrow="Capabilities"
         title="The right technology for the job."
         description="Explore how we combine product thinking, clean engineering and measurable delivery across web, mobile and intelligent systems."
-        image="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
-        imageAlt="Modern software development workspace"
       >
         <Link to="/contact#contact" className="btn-cyan inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold">Discuss a project <ArrowRight size={16} /></Link>
         <Link to="/work" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-5 text-sm font-semibold transition-colors hover:border-cyan/50 hover:text-cyan">See our work</Link>

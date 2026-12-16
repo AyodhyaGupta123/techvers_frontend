@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Bot, Code2, Mail, MessageCircle, Phone, Smart
 import { Link } from "react-router-dom";
 import CTA from "../components/sections/Cta";
 import Seo from "../components/Seo";
+import PageHero from "../components/layout/PageHero";
 
 const whatsappUrl = "https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.";
 
@@ -20,20 +21,14 @@ export default function ContactPage() {
         description="Hire web, mobile and AI developers or discuss a complete product team with TechVers. Share your project goals and get a clear next step."
         canonical="https://techvers.in/contact"
       />
-      <section className="relative isolate overflow-hidden border-b border-white/10 bg-white/1.5">
-        <div className="pointer-events-none absolute inset-0 bg-grid opacity-15" />
-        <div className="relative mx-auto flex max-w-7xl flex-col gap-7 px-5 pb-14 pt-10 sm:px-8 sm:pb-18 sm:pt-14 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:pb-20 lg:pt-16">
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-3xl">
-            <p className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-cyan"><span className="h-px w-8 bg-cyan" /> Hire developers · Contact TechVers</p>
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.04] sm:text-5xl lg:text-6xl">Bring us the brief. <span className="text-gradient-cyan">We’ll bring structure.</span></h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">Hire a specialist, add a complete product team, or get help moving an idea forward. Tell us what you need and we’ll respond with a clear next step.</p>
-          </motion.div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <a href="#contact" className="btn-cyan inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold">Share your brief <ArrowRight size={16} /></a>
-            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-5 text-sm font-semibold transition-colors hover:border-cyan/50 hover:text-cyan"><MessageCircle size={16} /> WhatsApp</a>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Hire developers · Contact TechVers"
+        title={<>Bring us the brief. <span className="text-gradient-cyan">We’ll bring structure.</span></>}
+        description="Hire a specialist, add a complete product team, or get help moving an idea forward. Tell us what you need and we’ll respond with a clear next step."
+      >
+        <a href="#contact" className="btn-cyan inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold">Share your brief <ArrowRight size={16} /></a>
+        <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-5 text-sm font-semibold transition-colors hover:border-cyan/50 hover:text-cyan"><MessageCircle size={16} /> WhatsApp</a>
+      </PageHero>
 
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
         <div className="mb-7 max-w-2xl">

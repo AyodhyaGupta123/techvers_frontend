@@ -1,6 +1,16 @@
 import { motion } from "framer-motion";
+import CircularTechVisual from "../visuals/CircularTechVisual";
 
-export default function PageHero({ eyebrow, title, description, image, imageAlt, imageFit = "cover", children }) {
+export default function PageHero({
+  eyebrow,
+  title,
+  description,
+  image,
+  imageAlt,
+  imageFit = "cover",
+  visual = "orbit",
+  children,
+}) {
   const imageFitClass = imageFit === "contain" ? "object-contain" : "object-cover";
 
   return (
@@ -25,14 +35,18 @@ export default function PageHero({ eyebrow, title, description, image, imageAlt,
           transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
           className="relative mx-auto w-full max-w-xl lg:ml-auto"
         >
-          <div className="relative overflow-hidden rounded-xl border border-white/10 bg-card/50 shadow-2xl">
-            <img src={image} alt={imageAlt} loading="eager" fetchPriority="high" className={`aspect-4/3 w-full ${imageFitClass} object-center`} />
-            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />
-            <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 border-l-2 border-cyan bg-background/75 px-4 py-3 backdrop-blur-md sm:inset-x-5 sm:bottom-5">
-              <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_12px_var(--cyan)]" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-foreground">TechVers delivery</span>
+          {visual === "image" ? (
+            <div className="relative overflow-hidden rounded-xl border border-white/10 bg-card/50 shadow-2xl">
+              <img src={image} alt={imageAlt} loading="eager" fetchPriority="high" className={`aspect-4/3 w-full ${imageFitClass} object-center`} />
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />
+              <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 border-l-2 border-cyan bg-background/75 px-4 py-3 backdrop-blur-md sm:inset-x-5 sm:bottom-5">
+                <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_12px_var(--cyan)]" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-foreground">TechVers delivery</span>
+              </div>
             </div>
-          </div>
+          ) : (
+            <CircularTechVisual />
+          )}
         </motion.div>
       </div>
     </section>

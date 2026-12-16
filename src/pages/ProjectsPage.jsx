@@ -60,7 +60,7 @@ export default function ProjectsPage() {
         description="Explore TechVers web, mobile, AI, commerce and SaaS projects, including the product decisions and technologies behind each delivery."
         canonical="https://techvers.in/work"
       />
-      <PageHero eyebrow="Selected work" title="Products shipped into the real world." description="Explore platforms, mobile experiences, workflow systems and AI products built for teams that need technology to perform in the hands of real users." image="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" imageAlt="Software analytics dashboard representing TechVers portfolio work">
+      <PageHero eyebrow="Selected work" title="Products shipped into the real world." description="Explore platforms, mobile experiences, workflow systems and AI products built for teams that need technology to perform in the hands of real users.">
         <Link to="/contact#contact" className="btn-cyan inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold">Start a project <ArrowRight size={16} /></Link>
         <a href="#projects" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-5 text-sm font-semibold transition-colors hover:border-cyan/50 hover:text-cyan">Explore projects</a>
       </PageHero>

@@ -1,5 +1,14 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { CloudCog } from "lucide-react";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import {
+  Cloud,
+  CloudCog,
+  Code2,
+  Database,
+  Layers3,
+  Smartphone,
+  Sparkles,
+} from "lucide-react";
 import {
   SiReact,
   SiNodedotjs,
@@ -25,11 +34,11 @@ import {
   SiVercel,
   SiNetlify,
 } from "react-icons/si";
-import SectionHeader from "./SectionHeader";
 
 const technologyGroups = [
   {
     label: "Web & interface",
+    icon: Code2,
     description: "Experiences designed for people and built for the browser.",
     technologies: [
       { name: "React", icon: SiReact, color: "#61DAFB" },
@@ -42,6 +51,7 @@ const technologyGroups = [
   },
   {
     label: "Backend & data",
+    icon: Database,
     description: "APIs, application logic and dependable data foundations.",
     technologies: [
       { name: "Node.js", icon: SiNodedotjs, color: "#68A063" },
@@ -55,6 +65,7 @@ const technologyGroups = [
   },
   {
     label: "AI & cloud",
+    icon: Sparkles,
     description: "Intelligent workflows, managed services and delivery tools.",
     technologies: [
       { name: "LLM / OpenAI", icon: SiOpenai, color: "#10A37F" },
@@ -63,6 +74,7 @@ const technologyGroups = [
   },
   {
     label: "Deployment & hosting",
+    icon: Cloud,
     description: "Cloud infrastructure and platforms for shipping reliable releases.",
     technologies: [
       { name: "DigitalOcean", icon: SiDigitalocean, color: "#0080FF" },
@@ -74,6 +86,7 @@ const technologyGroups = [
   },
   {
     label: "Commerce & mobile",
+    icon: Smartphone,
     description: "Shopping platforms and cross-platform mobile applications.",
     technologies: [
       { name: "WordPress", icon: SiWordpress, color: "#21759B" },
@@ -84,67 +97,294 @@ const technologyGroups = [
   },
 ];
 
-function TechnologyCard({ technology, index, prefersReducedMotion }) {
+const orbitTechnologyNames = new Set([
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "Python",
+  "LLM / OpenAI",
+  "Firebase",
+  "Docker",
+]);
+const orbitTechnologies = technologyGroups
+  .flatMap((group) => group.technologies)
+  .filter((technology) => orbitTechnologyNames.has(technology.name));
+
+function TechnologyCard({ technology, index, groupIndex, prefersReducedMotion }) {
   const Icon = technology.icon;
 
   return (
     <motion.article
-      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 10, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: prefersReducedMotion ? 0.15 : 0.35, delay: prefersReducedMotion ? 0 : (index % 5) * 0.045 }}
-      whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-      className="group flex min-h-16 items-center gap-3 rounded-lg border border-white/8 bg-white/2 px-3 py-3 transition-colors duration-200 hover:border-white/20 hover:bg-white/5 sm:px-4"
+      transition={{
+        duration: prefersReducedMotion ? 0.15 : 0.35,
+        delay: prefersReducedMotion ? 0 : groupIndex * 0.06 + index * 0.035,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      whileHover={
+        prefersReducedMotion
+          ? undefined
+          : {
+              y: -2,
+              borderColor: `${technology.color}55`,
+              boxShadow: `0 10px 28px -22px ${technology.color}88`,
+            }
+      }
+      style={{ "--technology-color": technology.color }}
+      className="group relative isolate flex min-h-14 items-center gap-2 overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.018] px-2 py-2.5 transition-colors duration-300 hover:bg-white/[0.035]"
     >
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-black/20">
-        <Icon aria-hidden="true" className="h-5 w-5 opacity-85 transition-transform duration-200 group-hover:scale-110" style={{ color: technology.color }} />
+      <span
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.035] via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
+      <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/[0.07] bg-black/20 transition-colors duration-300 group-hover:border-white/[0.12]">
+        <Icon
+          aria-hidden="true"
+          className="h-4 w-4 opacity-90 transition-transform duration-300 group-hover:scale-110"
+          style={{ color: technology.color }}
+        />
       </span>
-      <span className="min-w-0 text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+      <span className="relative min-w-0 flex-1 whitespace-nowrap text-[11px] font-medium leading-tight text-muted-foreground transition-colors duration-200 group-hover:text-foreground">
         {technology.name}
       </span>
     </motion.article>
   );
 }
 
-export default function Technologies() {
-  const prefersReducedMotion = useReducedMotion();
+function TechnologyOrbit({ prefersReducedMotion }) {
+  const orbitRef = useRef(null);
+  const isInView = useInView(orbitRef, { once: false, amount: 0.15 });
+  const shouldAnimate = !prefersReducedMotion && isInView;
+  const duration = 48;
 
   return (
-    <section id="technologies" className="relative overflow-hidden border-y border-white/6 bg-[oklch(0.12_0.035_255)] py-16 sm:py-20 lg:py-24">
-      <div className="pointer-events-none absolute inset-0 bg-grid opacity-20" aria-hidden="true" />
-      <div className="relative">
-        <SectionHeader
-          eyebrow="Our Stack"
-          title="Tools chosen"
-          accent="for the work."
-          description="A considered mix of technologies for building useful, scalable digital products."
-        />
+    <div
+      ref={orbitRef}
+      role="img"
+      aria-label="Technology ecosystem orbit showing React, Next.js, TypeScript, Node.js, Python, OpenAI, Firebase and Docker"
+      className="relative mx-auto aspect-square w-full max-w-[440px]"
+    >
+      <div className="absolute inset-[12%] rounded-full bg-cyan/[0.06] blur-3xl" />
+      <div className="absolute inset-[13%] rounded-full border border-white/[0.08]" />
+      <motion.div
+        className="absolute inset-[13%] rounded-full border border-dashed border-cyan/20"
+        animate={shouldAnimate ? { rotate: 360 } : undefined}
+        transition={{ duration: duration * 1.4, repeat: Infinity, ease: "linear" }}
+      >
+        <span className="absolute left-[13%] top-[15%] h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_14px_var(--cyan)]" />
+      </motion.div>
+      <div className="absolute inset-[23%] rounded-full border border-white/[0.06]" />
+      <div className="absolute inset-[31%] rounded-full border border-cyan/[0.08] bg-cyan/[0.025]" />
 
-        <div className="mx-auto mt-10 max-w-7xl divide-y divide-white/10 px-5 sm:mt-14 sm:px-8 lg:px-10">
-          {technologyGroups.map((group, groupIndex) => (
-            <motion.div
-              key={group.label}
-              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: prefersReducedMotion ? 0.15 : 0.4, delay: prefersReducedMotion ? 0 : groupIndex * 0.06 }}
-              className="grid gap-4 py-6 first:pt-0 last:pb-0 md:grid-cols-[minmax(190px,0.7fr)_1.3fr] md:gap-8 lg:gap-12"
+      <motion.div
+        className="absolute inset-0"
+        animate={shouldAnimate ? { rotate: 360 } : undefined}
+        transition={{ duration, repeat: Infinity, ease: "linear" }}
+      >
+        {orbitTechnologies.map((technology, index) => {
+          const angle = (index / orbitTechnologies.length) * Math.PI * 2 - Math.PI / 2;
+          const left = 50 + Math.cos(angle) * 37;
+          const top = 50 + Math.sin(angle) * 37;
+          const Icon = technology.icon;
+
+          return (
+            <div
+              key={technology.name}
+              className="absolute -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${left}%`, top: `${top}%` }}
             >
-              <div className="max-w-sm">
-                <h3 className="font-display text-lg font-semibold text-foreground">{group.label}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{group.description}</p>
-              </div>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                {group.technologies.map((technology, index) => (
-                  <TechnologyCard
-                    key={technology.name}
-                    technology={technology}
-                    index={index}
-                    prefersReducedMotion={prefersReducedMotion}
+              <motion.div
+                animate={shouldAnimate ? { rotate: -360 } : undefined}
+                transition={{ duration, repeat: Infinity, ease: "linear" }}
+              >
+                <div className="flex items-center gap-2 rounded-full border border-white/10 bg-[oklch(0.15_0.04_255/0.94)] px-3 py-2 shadow-[0_12px_35px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:px-3.5">
+                  <Icon
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0"
+                    style={{ color: technology.color }}
                   />
-                ))}
+                  <span className="whitespace-nowrap font-mono text-[9px] text-foreground sm:text-[10px]">
+                    {technology.name === "LLM / OpenAI" ? "OpenAI" : technology.name}
+                  </span>
+                </div>
+              </motion.div>
+            </div>
+          );
+        })}
+      </motion.div>
+
+      <motion.div
+        className="absolute left-1/2 top-1/2 grid h-32 w-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-cyan/20 bg-[radial-gradient(circle_at_35%_30%,oklch(0.24_0.06_245/0.95),oklch(0.13_0.04_255/0.98))] shadow-[0_0_75px_-32px_oklch(0.82_0.15_200/0.5)] sm:h-36 sm:w-36"
+        animate={shouldAnimate ? { scale: [1, 1.035, 1] } : undefined}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <div className="flex flex-col items-center">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl border border-cyan/20 bg-cyan/[0.08] text-cyan">
+            <Layers3 size={23} strokeWidth={1.6} />
+          </span>
+          <span className="mt-2 font-display text-sm font-bold tracking-wide text-foreground">
+            TechVers
+          </span>
+          <span className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.16em] text-muted-foreground">
+            Digital ecosystem
+          </span>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+function TechnologyGroupCard({ group, index, prefersReducedMotion }) {
+  const Icon = group.icon;
+  const categoryColor = group.technologies[0].color;
+  const spanClass =
+    index < 2
+      ? "lg:col-span-3"
+      : index === 4
+        ? "sm:col-span-2 lg:col-span-2"
+        : "lg:col-span-2";
+  const toolsGridClass = index < 2 ? "grid-cols-2 lg:grid-cols-3" : "grid-cols-2";
+
+  return (
+    <motion.article
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{
+        duration: prefersReducedMotion ? 0.15 : 0.5,
+        delay: prefersReducedMotion ? 0 : index * 0.08,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+      style={{ "--category-color": categoryColor }}
+      className={`group relative isolate overflow-hidden rounded-2xl border border-white/[0.08] bg-[linear-gradient(145deg,oklch(0.17_0.04_255/0.82),oklch(0.13_0.035_255/0.92))] p-4 shadow-[0_20px_70px_-45px_rgba(0,0,0,0.9)] transition-colors duration-300 hover:border-white/[0.16] sm:rounded-3xl sm:p-6 ${spanClass}`}
+    >
+      <span
+        className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full opacity-[0.07] blur-[70px] transition-opacity duration-500 group-hover:opacity-[0.16]"
+        style={{ backgroundColor: categoryColor }}
+      />
+      <span className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[var(--category-color)]/40 to-transparent opacity-50" />
+
+      <div className="relative flex items-start justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <span
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-black/20"
+            style={{ color: categoryColor }}
+          >
+            <Icon size={20} strokeWidth={1.7} />
+          </span>
+          <div>
+            <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-cyan/70">
+              0{index + 1} <span className="px-1 text-white/20">/</span> Discipline
+            </p>
+            <h3 className="mt-1 font-display text-base font-semibold text-foreground sm:text-lg">
+              {group.label}
+            </h3>
+          </div>
+        </div>
+        <span className="shrink-0 rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground">
+          {String(group.technologies.length).padStart(2, "0")} tools
+        </span>
+      </div>
+
+      <p className="relative mt-4 max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">
+        {group.description}
+      </p>
+
+      <div className={`relative mt-5 grid gap-2 ${toolsGridClass}`}>
+        {group.technologies.map((technology, technologyIndex) => (
+          <TechnologyCard
+            key={technology.name}
+            technology={technology}
+            index={technologyIndex}
+            groupIndex={index}
+            prefersReducedMotion={prefersReducedMotion}
+          />
+        ))}
+      </div>
+    </motion.article>
+  );
+}
+
+export default function Technologies() {
+  const prefersReducedMotion = useReducedMotion();
+  const technologyCount = technologyGroups.reduce(
+    (count, group) => count + group.technologies.length,
+    0,
+  );
+
+  return (
+    <section id="technologies" className="relative isolate overflow-hidden border-y border-white/6 bg-[oklch(0.12_0.035_255)] py-16 sm:py-20 lg:py-24">
+      <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.14]" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-cyan/[0.035] to-transparent" />
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-1/4 h-96 w-96 rounded-full bg-cyan/[0.06] blur-[120px]"
+        animate={prefersReducedMotion ? undefined : { x: [0, -30, 0], y: [0, 24, 0] }}
+        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="grid items-center gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-10">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: prefersReducedMotion ? 0.15 : 0.55 }}
+            className="max-w-xl"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan/15 bg-cyan/[0.045] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.17em] text-cyan sm:text-[10px]">
+              <span className={`h-1.5 w-1.5 rounded-full bg-cyan ${prefersReducedMotion ? "" : "pulse-dot"}`} />
+              Our technology ecosystem
+            </div>
+            <h2 className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl">
+              A smarter stack for{" "}
+              <span className="text-gradient-cyan">what&apos;s next.</span>
+            </h2>
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Carefully chosen tools to turn ambitious ideas into useful,
+              dependable digital products.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-5">
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-2xl font-bold text-foreground">
+                  {String(technologyCount).padStart(2, "0")}
+                </span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.13em] text-muted-foreground">
+                  technologies
+                </span>
               </div>
-            </motion.div>
+              <span className="h-5 w-px bg-white/10" />
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-2xl font-bold text-foreground">
+                  {String(technologyGroups.length).padStart(2, "0")}
+                </span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.13em] text-muted-foreground">
+                  disciplines
+                </span>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-30px" }}
+            transition={{ duration: prefersReducedMotion ? 0.15 : 0.65, delay: 0.08 }}
+          >
+            <TechnologyOrbit prefersReducedMotion={prefersReducedMotion} />
+          </motion.div>
+        </div>
+
+        <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-12 lg:grid-cols-6">
+          {technologyGroups.map((group, index) => (
+            <TechnologyGroupCard
+              key={group.label}
+              group={group}
+              index={index}
+              prefersReducedMotion={prefersReducedMotion}
+            />
           ))}
         </div>
       </div>

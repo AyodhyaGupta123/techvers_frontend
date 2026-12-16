@@ -29,8 +29,6 @@ export default function ProcessPage() {
         eyebrow="How we work"
         title="A steady path from idea to impact."
         description="Good delivery is more than a sequence of tasks. We create shared context, test assumptions early and keep quality visible from the first conversation through release."
-        image="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80"
-        imageAlt="Product team planning a software delivery process"
       >
         <Link to="/contact#contact" className="btn-cyan inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold">
           Plan your project <ArrowRight size={16} />

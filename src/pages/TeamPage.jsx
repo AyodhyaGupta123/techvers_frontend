@@ -29,9 +29,6 @@ export default function TeamPage() {
         eyebrow="The people behind the work"
         title="A multidisciplinary team, close to the craft."
         description="Designers, engineers, analysts and specialists work together to turn difficult briefs into useful products, with clear ownership from planning through delivery."
-        image="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80"
-        imageAlt="TechVers multidisciplinary technology team"
-        imageFit="cover"
       >
         <a href="#team" className="btn-cyan inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold">
           Meet the team <ArrowRight size={16} />

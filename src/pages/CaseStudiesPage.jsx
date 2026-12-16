@@ -24,8 +24,6 @@ export default function CaseStudiesPage() {
         eyebrow="Case studies"
         title="The thinking behind the work."
         description="Explore the product challenges, delivery decisions and outcomes behind selected TechVers engagements. Each story shows how a clear problem becomes a useful digital product."
-        image="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80"
-        imageAlt="Technology case study dashboard and analytics"
       >
         <a href="#case-studies" className="btn-cyan inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold">
           Explore case studies <ArrowRight size={16} />
