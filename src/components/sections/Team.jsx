@@ -88,6 +88,18 @@ const team = [
     expertise: "3+ Years",
     highlight: "Engineering Operations & Full-Stack Lead"
   },
+    {
+      name: "Harshita Yadav",
+      role: "WordPress & WooCommerce Expert",
+      badge: "Regional Lead",
+      badgeColor: "oklch(0.72 0.18 210)",
+      category: "Regional Operations",
+      tags: ["WordPress", "WooCommerce", "Operations", "Client Growth"],
+      bio: "Leading regional operations in Kushinagar while delivering scalable WordPress and WooCommerce solutions. Focused on client onboarding, practical digital operations, and reliable growth-focused implementations.",
+      img: "images/team/kushinagar.png",
+      expertise: "Regional Operations",
+      highlight: "WordPress, WooCommerce & Regional Growth Lead"
+    },
 ];
 
 export default function Team() {

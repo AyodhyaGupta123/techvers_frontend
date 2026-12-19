@@ -128,7 +128,7 @@ export default function Hero() {
         transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="relative z-10 mx-auto grid min-h-[calc(100svh-5rem)] max-w-7xl items-center gap-8 px-5 pb-12 pt-16 sm:px-8 sm:pb-16 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-10 lg:pt-20">
+      <div className="relative z-10 mx-auto grid min-h-[calc(100svh-5rem)] max-w-7xl items-center gap-8 px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-10 lg:pt-12">
         <div className="text-center lg:text-left">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}

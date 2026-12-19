@@ -4,37 +4,60 @@ import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import DigiRankImage from "../../assets/projects/digirank.png";
 import RkDwellingImage from "../../assets/projects/rkdwelling.png";
+import CinfyImage from "../../assets/projects/cinfy.png";
 
 const clients = [
   {
-    name: "Kat Forever",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=500&q=80",
-    link: "https://www.katforever.in/",
-  },
-  {
     name: "Get Your Lawyers",
-    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=500&q=80",
     link: "https://www.getyourlawyers.com/",
+    initials: "GY",
+    accent: "oklch(0.78 0.15 82)",
   },
   {
     name: "Hotel The Galaxy",
-    image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=500&q=80",
     link: "https://hotelthegalaxy.in",
+    initials: "HG",
+    accent: "oklch(0.76 0.15 48)",
   },
   {
     name: "Eagle Incense Sticks",
     image: "https://res.cloudinary.com/dflevy9ms/image/upload/v1784637947/eagle/products/vo5cw0saymmlvikgha2u.png",
     link: "https://eagleincensesticks.com/",
+    initials: "E",
+    accent: "oklch(0.75 0.18 35)",
   },
   {
     name: "DigiRank360",
     image: DigiRankImage,
     link: "https://www.digirank360.com",
+    initials: "DR",
+    accent: "oklch(0.82 0.15 200)",
   },
   {
     name: "RK Dwelling Creation",
     image: RkDwellingImage,
     link: "https://rkdwellingcreation.in/",
+    initials: "RK",
+    accent: "oklch(0.75 0.12 95)",
+  },
+  {
+    name: "OmnyX IT Global",
+    link: "https://www.omnyxglobal.com/",
+    initials: "OX",
+    accent: "oklch(0.72 0.19 260)",
+  },
+  {
+    name: "Cinfy",
+    image: CinfyImage,
+    link: "https://cinfy.co/",
+    initials: "C",
+    accent: "oklch(0.75 0.18 155)",
+  },
+  {
+    name: "AyuvaPro",
+    link: "https://www.ayuvapro.com/",
+    initials: "AP",
+    accent: "oklch(0.72 0.16 300)",
   },
 ];
 
@@ -49,28 +72,55 @@ function LogoRow({ items, ariaHidden = false }) {
           rel="noopener noreferrer"
           aria-label={`Visit ${client.name} project`}
           role="listitem"
-          className="group relative flex h-22 min-w-60 items-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-[linear-gradient(145deg,oklch(0.18_0.04_255/0.8),oklch(0.13_0.035_255/0.8))] p-2.5 shadow-[0_16px_45px_-30px_rgba(0,0,0,0.9)] transition duration-300 hover:-translate-y-1 hover:border-cyan/35 hover:bg-white/5 hover:shadow-[0_20px_50px_-28px_oklch(0.82_0.15_200/0.32)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan sm:min-w-68"
+          className="group relative flex h-28 min-w-[16.5rem] items-center gap-4 overflow-hidden rounded-2xl border border-white/[0.09] bg-[linear-gradient(145deg,rgba(255,255,255,0.055),rgba(255,255,255,0.018))] p-3 shadow-[0_20px_55px_-38px_rgba(0,0,0,0.95)] backdrop-blur-xl transition duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_24px_60px_-30px_rgba(34,211,238,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan sm:min-w-[18.5rem]"
         >
-          <div className="relative grid h-16 w-18 shrink-0 place-items-center overflow-hidden rounded-lg border border-white/10 bg-background">
-            <img
-              src={client.image}
-              alt=""
+          <div
+            className="relative grid h-[4.75rem] w-[4.75rem] shrink-0 place-items-center overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.12),rgba(255,255,255,0.025)_65%)]"
+            style={{ boxShadow: `inset 0 0 24px ${client.accent}12` }}
+          >
+            {client.image ? (
+              <img
+                src={client.image}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="h-full w-full object-contain p-2 opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+              />
+            ) : (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="absolute h-14 w-14 rounded-full blur-xl"
+                  style={{ backgroundColor: client.accent, opacity: 0.12 }}
+                />
+                <span
+                  className="relative font-display text-xl font-black tracking-[-0.08em]"
+                  style={{ color: client.accent }}
+                >
+                  {client.initials}
+                </span>
+              </>
+            )}
+            <span
               aria-hidden="true"
-              loading="lazy"
-              className="h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-110 group-hover:opacity-100"
+              className="absolute inset-x-2 bottom-1 h-px"
+              style={{ background: `linear-gradient(90deg, transparent, ${client.accent}, transparent)` }}
             />
-            <span className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/30 to-transparent" />
           </div>
-          <span className="min-w-0 flex-1">
-            <span className="mb-1 block font-mono text-[9px] uppercase tracking-[0.16em] text-cyan/80">
-              Featured partner
+          <span className="min-w-0 flex-1 pr-1">
+            <span
+              className="mb-2 block h-1 w-7 rounded-full transition-all duration-500 group-hover:w-10"
+              style={{ backgroundColor: client.accent }}
+            />
+            <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
+              Client partner
             </span>
-            <span className="block font-display text-sm font-semibold leading-tight text-white/75 transition-colors group-hover:text-white sm:text-base">
+            <span className="mt-1.5 block max-w-44 font-display text-sm font-bold leading-tight text-foreground/85 transition-colors group-hover:text-white sm:text-base">
               {client.name}
             </span>
           </span>
-          <span className="mr-1 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-muted-foreground transition-all group-hover:border-cyan/30 group-hover:bg-cyan/10 group-hover:text-cyan">
-            <ArrowUpRight size={15} />
+          <span className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full border border-white/[0.08] bg-white/[0.02] text-muted-foreground transition-all duration-300 group-hover:rotate-45 group-hover:border-cyan/30 group-hover:bg-cyan/10 group-hover:text-cyan">
+            <ArrowUpRight size={14} />
           </span>
           <span
             aria-hidden="true"

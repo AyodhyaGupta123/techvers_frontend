@@ -7,7 +7,6 @@ import ClientLogos from '../components/sections/ClientLogos'
 import Projects from '../components/sections/Projects'
 import WhyChoose from '../components/sections/WhyChoose'
 import Process from '../components/sections/Process'
-import Locations from '../components/sections/Locations'
 import Team from '../components/sections/Team'
 import CTA from '../components/sections/Cta.jsx'
 
@@ -28,7 +27,6 @@ const HomePage = () => {
       <Projects />
       <WhyChoose />
       <Process />
-      <Locations />
       <Team />
       <CTA />
     </>
