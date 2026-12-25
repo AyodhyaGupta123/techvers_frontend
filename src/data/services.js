@@ -24,7 +24,7 @@ const services = [
     intro: "From a high-performing marketing website to a feature-rich web application, we create fast, accessible digital experiences that turn your goals into a reliable product.",
     shortDescription: "Conversion-focused websites and web apps, designed to feel effortless and built to scale.",
     icon: Code2,
-    color: "oklch(0.82 0.15 200)",
+    color: "oklch(0.72 0.19 48)",
     stack: ["React", "Next.js", "Node.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
     deliverables: ["Responsive marketing websites and landing pages", "Custom web applications and dashboards", "API and database integrations", "SEO, analytics and production deployment"],
     process: "We begin with your audience and business goals, shape the experience around clear user journeys, and build in focused releases with thoughtful QA before launch.",

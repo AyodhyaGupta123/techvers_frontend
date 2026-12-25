@@ -4,25 +4,25 @@ import SectionHeader from "./SectionHeader";
 
 const steps = [
   { icon: Target,      title: "Discovery",     desc: "Deep-dive into requirements and technical feasibility assessment.", color: "oklch(0.78 0.18 155)" },
-  { icon: Network,     title: "Architecture",  desc: "Design scalable, secure infrastructure tailored to your needs.",    color: "oklch(0.65 0.20 250)" },
+  { icon: Network,     title: "Architecture",  desc: "Design scalable, secure infrastructure tailored to your needs.",    color: "oklch(0.82 0.16 72)" },
   { icon: Code2,       title: "Development",   desc: "Agile sprints with continuous testing and code reviews.",           color: "oklch(0.65 0.22 305)" },
-  { icon: ShieldCheck, title: "Quality Audit", desc: "Comprehensive audit and formal verification of all features.",      color: "oklch(0.75 0.18 65)"  },
-  { icon: Rocket,      title: "Deployment",    desc: "Production launch with ongoing monitoring and dedicated support.",  color: "oklch(0.82 0.15 200)" },
+  { icon: ShieldCheck, title: "Quality checks", desc: "Review key journeys, integrations and release readiness before launch.", color: "oklch(0.75 0.18 65)" },
+  { icon: Rocket,      title: "Launch & handover", desc: "Prepare the release, share useful documentation and agree on next steps.", color: "oklch(0.72 0.19 48)" },
 ];
 
 export default function Process() {
   return (
-    <section id="process" className="relative py-28 bg-background overflow-hidden">
+    <section id="process" className="brand-surface brand-divider relative overflow-hidden border-y py-16 sm:py-20 lg:py-24">
       <div className="absolute inset-0 bg-grid opacity-30" />
       <div className="relative">
         <SectionHeader
           eyebrow="Our Process"
           title="How We"
           accent="Deliver Excellence"
-          description="A battle-tested workflow that ensures quality, clarity, and on-time delivery every time."
+          description="A practical sequence keeps decisions visible and gives you clear points to review, adjust and prepare for launch."
         />
 
-        <div className="mx-auto mt-16 max-w-7xl px-6 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mx-auto mt-9 grid max-w-7xl grid-cols-1 gap-3 px-5 sm:mt-12 sm:grid-cols-2 sm:gap-4 sm:px-8 lg:grid-cols-5 lg:gap-5 lg:px-10">
           {steps.map((s, i) => {
             const Icon = s.icon;
             const tint = s.color.replace(")", " / 0.12)");
@@ -34,7 +34,7 @@ export default function Process() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.55, delay: i * 0.08 }}
                 whileHover={{ y: -6 }}
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/40 backdrop-blur p-6 pt-7 transition hover:border-white/25"
+                className="glossy-card group relative overflow-hidden rounded-2xl p-6 pt-7 transition hover:border-white/25"
               >
                 <div
                   className="absolute inset-x-0 top-0 h-[2px]"

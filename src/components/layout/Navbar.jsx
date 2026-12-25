@@ -8,7 +8,7 @@ const links = [
   { label: "Work", href: "/work" },
   { label: "Process", href: "/process" },
   { label: "Team", href: "/team" },
-  { label: "Leader", href: "/leader" },
+  // { label: "Leader", href: "/leader" }, // Temporarily hidden from navigation
 ];
 
 export default function Navbar() {
@@ -28,7 +28,7 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "border-b border-white/10 bg-background/85 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
+          ? "glossy-divider border-b bg-[oklch(0.11_0.04_258/0.88)] shadow-[0_12px_38px_-18px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
           : "bg-transparent"
       }`}
     >
@@ -40,9 +40,9 @@ export default function Navbar() {
         }`}
       >
         <Link to="/" className="flex shrink-0 items-center gap-3">
-          <span className="grid h-12 w-40 place-items-center rounded-lg">
+          <span className="grid h-10 w-36 place-items-center rounded-lg bg-white px-2 py-1 shadow-[0_8px_28px_-16px_rgba(255,255,255,0.5)]">
             <img
-              className="h-auto max-h-10 w-32 object-contain sm:w-40"
+              className="h-auto max-h-8 w-32 object-contain"
               src="/techverse_logo.png"
               alt="TechVers"
             />
@@ -68,14 +68,14 @@ export default function Navbar() {
                   className="absolute inset-0 rounded-full"
                   style={{
                     background:
-                      "linear-gradient(135deg, oklch(0.82 0.15 200), oklch(0.65 0.20 250))",
+                      "linear-gradient(135deg, oklch(0.72 0.19 48), oklch(0.82 0.16 72))",
                   }}
                 />
               )}
               <span
                 className={`relative z-10 ${
                   servicesActive
-                    ? "text-white"
+                    ? "text-[oklch(0.16_0.05_255)]"
                     : "text-muted-foreground transition-colors group-hover:text-foreground"
                 }`}
               >
@@ -85,7 +85,7 @@ export default function Navbar() {
                 aria-hidden="true"
                 size={14}
                 className={`relative z-10 text-muted-foreground transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180 ${
-                  servicesActive ? "text-white/80" : ""
+                  servicesActive ? "text-[oklch(0.16_0.05_255/0.8)]" : ""
                 }`}
               />
             </Link>
@@ -145,14 +145,14 @@ export default function Navbar() {
 
         <Link
           to="/contact#contact"
-          className={`hidden items-center gap-2 rounded-full text-sm font-semibold text-white transition-all duration-500 md:inline-flex ${
+          className={`hidden items-center gap-2 rounded-full text-sm font-semibold text-[oklch(0.16_0.05_255)] transition-all duration-500 md:inline-flex ${
             scrolled
-              ? "px-5 py-2.5 shadow-[0_8px_30px_-8px_oklch(0.65_0.20_250/0.55)] hover:shadow-[0_12px_40px_-6px_oklch(0.65_0.20_250/0.7)]"
+              ? "px-5 py-2.5 shadow-[0_8px_30px_-8px_oklch(0.65_0.19_48/0.55)] hover:shadow-[0_12px_40px_-6px_oklch(0.65_0.19_48/0.7)]"
               : "px-6 py-3 hover:scale-[1.03]"
           }`}
           style={{
             background:
-              "linear-gradient(135deg, oklch(0.82 0.15 200), oklch(0.65 0.20 250))",
+              "linear-gradient(135deg, oklch(0.72 0.19 48), oklch(0.82 0.16 72))",
           }}
         >
           Book a Demo
@@ -219,10 +219,10 @@ export default function Navbar() {
             <Link
               to="/contact#contact"
               onClick={() => setOpen(false)}
-              className="mt-3 inline-flex justify-center rounded-full px-5 py-3 text-sm font-semibold text-white"
+              className="mt-3 inline-flex justify-center rounded-full px-5 py-3 text-sm font-semibold text-[oklch(0.16_0.05_255)]"
               style={{
                 background:
-                  "linear-gradient(135deg, oklch(0.82 0.15 200), oklch(0.65 0.20 250))",
+                  "linear-gradient(135deg, oklch(0.72 0.19 48), oklch(0.82 0.16 72))",
               }}
             >
               Book a Demo

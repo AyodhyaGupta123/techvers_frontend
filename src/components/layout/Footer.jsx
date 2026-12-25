@@ -95,7 +95,7 @@ export default function Footer() {
       />
 
       <div className="relative mx-auto max-w-7xl px-5 pt-12 sm:px-8 sm:pt-16 lg:px-10">
-        <section className="relative isolate overflow-hidden rounded-2xl border border-cyan/15 bg-[linear-gradient(115deg,oklch(0.18_0.045_255/0.95),oklch(0.14_0.04_255/0.88))] p-6 sm:rounded-3xl sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:p-10">
+        <section className="glossy-panel relative isolate overflow-hidden rounded-2xl border-cyan/15 p-6 sm:rounded-3xl sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:p-10">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-10 -top-24 h-64 w-64 rounded-full bg-cyan/[0.09] blur-[80px]"
@@ -142,7 +142,7 @@ export default function Footer() {
               <img
                 src="/techverse_logo.png"
                 alt="TechVers"
-                className="h-9 w-36 object-contain object-left"
+                className="h-11 w-44 rounded-lg bg-white px-2 py-1 object-contain object-left"
               />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">

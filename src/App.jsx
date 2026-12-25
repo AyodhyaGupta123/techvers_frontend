@@ -1,8 +1,9 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { initGA, trackPageView } from "./utils/analytics";
 
 import Layout from "./components/layout/Layout";
+import Preloader from "./components/layout/Preloader";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
@@ -27,20 +28,47 @@ function AnalyticsTracker() {
   return null;
 }
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+}
+
 const App = () => {
+  const [isPreloading, setIsPreloading] = useState(true);
+  const [isPreloaderExiting, setIsPreloaderExiting] = useState(false);
+  const mountedAt = useRef(Date.now());
+
   useEffect(() => {
     initGA();
+  }, []);
+
+  const finishPreloading = useCallback(() => {
+    const remainingTime = Math.max(0, 900 - (Date.now() - mountedAt.current));
+    window.setTimeout(() => setIsPreloaderExiting(true), remainingTime);
   }, []);
 
   return (
     <>
       <AnalyticsTracker />
+      <ScrollToTop />
+      {isPreloading && (
+        <Preloader
+          exiting={isPreloaderExiting}
+          onExit={() => setIsPreloading(false)}
+        />
+      )}
       <Suspense fallback={<div className="grid min-h-[60vh] place-items-center text-sm text-muted-foreground">Loading TechVers...</div>}>
         <Routes>
-          <Route element={<Layout />}>
+          <Route element={<Layout onReady={finishPreloading} />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/category/:categoryId" element={<ServicesPage />} />
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
           <Route path="/work" element={<ProjectsPage />} />
           <Route path="/case-studies" element={<CaseStudiesPage />} />

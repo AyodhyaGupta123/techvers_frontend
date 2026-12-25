@@ -24,9 +24,9 @@ const interests = [
 ];
 
 const features = [
-  { icon: Globe, title: "Global Scale", sub: "Borderless Tech" },
-  { icon: ShieldCheck, title: "Top Security", sub: "Audit Ready" },
-  { icon: Zap, title: "Fast Delivery", sub: "Agile Sprints" },
+  { icon: Globe, title: "Remote-ready", sub: "Digital-first delivery" },
+  { icon: ShieldCheck, title: "Security-aware", sub: "Checks in the build" },
+  { icon: Zap, title: "Iterative work", sub: "Review progress" },
 ];
 
 export default function CTA() {
@@ -136,7 +136,7 @@ export default function CTA() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-background py-24 sm:py-32"
+      className="brand-surface-alt brand-divider relative overflow-hidden border-y py-16 sm:py-20 lg:py-24"
     >
       {/* Ambient background */}
       <div className="absolute inset-0 bg-grid opacity-[0.15]" />
@@ -144,8 +144,8 @@ export default function CTA() {
       <div className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full blur-[160px] radial-cyan opacity-40" />
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-6">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
           {/* LEFT */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -156,13 +156,13 @@ export default function CTA() {
             <div
               className="inline-flex items-center rounded-md px-4 py-2 backdrop-blur"
               style={{
-                background: "oklch(0.65 0.20 250 / 0.18)",
-                border: "1px solid oklch(0.65 0.20 250 / 0.35)",
+                background: "oklch(0.82 0.16 72 / 0.18)",
+                border: "1px solid oklch(0.82 0.16 72 / 0.35)",
               }}
             >
               <span
                 className="font-mono text-[11px] font-bold tracking-[0.25em] uppercase"
-                style={{ color: "oklch(0.82 0.15 240)" }}
+                style={{ color: "oklch(0.72 0.19 48)" }}
               >
                 Connect With TechVers
               </span>
@@ -187,11 +187,11 @@ export default function CTA() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.1 + i * 0.08 }}
-                  className="rounded-xl border border-white/10 bg-white/[0.025] p-5 backdrop-blur-sm hover:border-[oklch(0.65_0.20_250/0.5)] hover:bg-white/[0.04] transition-all"
+                  className="rounded-xl border border-white/10 bg-white/[0.025] p-5 backdrop-blur-sm hover:border-[oklch(0.65_0.19_48/0.5)] hover:bg-white/[0.04] transition-all"
                 >
                   <f.icon
                     size={22}
-                    style={{ color: "oklch(0.82 0.15 240)" }}
+                    style={{ color: "oklch(0.72 0.19 48)" }}
                     strokeWidth={1.8}
                   />
                   <div className="mt-5 font-display font-bold text-foreground">
@@ -215,16 +215,16 @@ export default function CTA() {
                     "official@techvers.in"
                   )
                 }
-                className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.025] p-5 hover:border-[oklch(0.65_0.20_250/0.5)] hover:bg-white/[0.04] transition-all"
+                className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.025] p-5 hover:border-[oklch(0.65_0.19_48/0.5)] hover:bg-white/[0.04] transition-all"
               >
                 <div
                   className="grid h-12 w-12 place-items-center rounded-lg"
                   style={{
-                    background: "oklch(0.65 0.20 250 / 0.18)",
-                    border: "1px solid oklch(0.65 0.20 250 / 0.3)",
+                    background: "oklch(0.82 0.16 72 / 0.18)",
+                    border: "1px solid oklch(0.82 0.16 72 / 0.3)",
                   }}
                 >
-                  <Mail size={18} style={{ color: "oklch(0.82 0.15 240)" }} />
+                  <Mail size={18} style={{ color: "oklch(0.72 0.19 48)" }} />
                 </div>
                 <div>
                   <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground">
@@ -244,16 +244,16 @@ export default function CTA() {
                     "+919682780369"
                   )
                 }
-                className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.025] p-5 hover:border-[oklch(0.65_0.20_250/0.5)] hover:bg-white/[0.04] transition-all"
+                className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.025] p-5 hover:border-[oklch(0.65_0.19_48/0.5)] hover:bg-white/[0.04] transition-all"
               >
                 <div
                   className="grid h-12 w-12 place-items-center rounded-lg"
                   style={{
-                    background: "oklch(0.65 0.20 250 / 0.18)",
-                    border: "1px solid oklch(0.65 0.20 250 / 0.3)",
+                    background: "oklch(0.82 0.16 72 / 0.18)",
+                    border: "1px solid oklch(0.82 0.16 72 / 0.3)",
                   }}
                 >
-                  <Phone size={18} style={{ color: "oklch(0.82 0.15 240)" }} />
+                  <Phone size={18} style={{ color: "oklch(0.72 0.19 48)" }} />
                 </div>
                 <div>
                   <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground">
@@ -274,7 +274,7 @@ export default function CTA() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, delay: 0.1 }}
             onSubmit={handleSubmit}
-            className="relative rounded-2xl border border-white/10 bg-[oklch(0.18_0.04_265/0.55)] p-6 sm:p-10 backdrop-blur-xl shadow-[0_30px_100px_-30px_oklch(0.65_0.20_250/0.4)]"
+            className="relative rounded-2xl border border-white/10 bg-[oklch(0.18_0.04_265/0.55)] p-6 sm:p-10 backdrop-blur-xl shadow-[0_30px_100px_-30px_oklch(0.65_0.19_48/0.4)]"
           >
             <div className="flex items-end gap-2">
               <h3 className="font-display text-3xl font-bold text-foreground">
@@ -285,7 +285,7 @@ export default function CTA() {
               className="mt-2 h-[3px] w-16 rounded-full"
               style={{
                 background:
-                  "linear-gradient(90deg, oklch(0.82 0.15 240), oklch(0.65 0.20 250))",
+                  "linear-gradient(90deg, oklch(0.72 0.19 48), oklch(0.82 0.16 72))",
               }}
             />
 
@@ -335,14 +335,14 @@ export default function CTA() {
                       type="button"
                       onClick={() => handleInterestToggle(opt)}
                       className={`rounded-lg px-4 py-2 text-xs font-bold transition-all ${active
-                        ? "text-white shadow-[0_8px_24px_-6px_oklch(0.65_0.20_250/0.6)]"
+                        ? "text-white shadow-[0_8px_24px_-6px_oklch(0.82_0.16_72/0.6)]"
                         : "text-muted-foreground hover:text-foreground"
                         }`}
                       style={
                         active
                           ? {
                             background:
-                              "linear-gradient(135deg, oklch(0.65 0.20 250), oklch(0.55 0.22 265))",
+                              "linear-gradient(135deg, oklch(0.72 0.19 48), oklch(0.82 0.16 72))",
                           }
                           : {
                             background: "oklch(0.22 0.04 265 / 0.6)",
@@ -370,7 +370,7 @@ export default function CTA() {
                       placeholder="Describe your interest..."
                       value={customInterest}
                       onChange={(e) => setCustomInterest(e.target.value)}
-                      className="w-full rounded-xl px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-all focus:border-[oklch(0.65_0.20_250/0.7)] focus:shadow-[0_0_0_4px_oklch(0.65_0.20_250/0.12)]"
+                      className="w-full rounded-xl px-5 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-all focus:border-[oklch(0.65_0.19_48/0.7)] focus:shadow-[0_0_0_4px_oklch(0.65_0.19_48/0.12)]"
                       style={{
                         background: "oklch(0.16 0.03 265 / 0.7)",
                         border: "1px solid oklch(1 0 0 / 0.08)",
@@ -392,7 +392,7 @@ export default function CTA() {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Briefly describe your project goals..."
-                className="mt-3 w-full resize-none rounded-xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-all focus:border-[oklch(0.65_0.20_250/0.7)] focus:shadow-[0_0_0_4px_oklch(0.65_0.20_250/0.12)]"
+                className="mt-3 w-full resize-none rounded-xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-all focus:border-[oklch(0.65_0.19_48/0.7)] focus:shadow-[0_0_0_4px_oklch(0.65_0.19_48/0.12)]"
                 style={{
                   background: "oklch(0.16 0.03 265 / 0.7)",
                   border: "1px solid oklch(1 0 0 / 0.08)",
@@ -445,9 +445,10 @@ export default function CTA() {
               style={{
                 opacity: loading ? 0.7 : 1,
                 background:
-                  "linear-gradient(90deg, oklch(0.55 0.22 260), oklch(0.50 0.24 285))",
+                  "linear-gradient(135deg, oklch(0.72 0.19 48), oklch(0.82 0.16 72))",
                 boxShadow:
-                  "0 20px 50px -15px oklch(0.55 0.22 265 / 0.7), inset 0 1px 0 oklch(1 0 0 / 0.15)",
+                  "0 18px 42px -18px oklch(0.72 0.19 48 / 0.5), inset 0 1px 0 oklch(1 0 0 / 0.18)",
+                color: "oklch(0.16 0.05 255)",
               }}
             >
               {loading ? "Sending..." : "Send Inquiry"}
@@ -482,7 +483,7 @@ function Field({ label, icon: Icon, type = "text", placeholder, name, value, onC
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          className="w-full rounded-xl pl-11 pr-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-all focus:border-[oklch(0.65_0.20_250/0.7)] focus:shadow-[0_0_0_4px_oklch(0.65_0.20_250/0.12)]"
+          className="w-full rounded-xl pl-11 pr-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-all focus:border-[oklch(0.65_0.19_48/0.7)] focus:shadow-[0_0_0_4px_oklch(0.65_0.19_48/0.12)]"
           style={{
             background: "oklch(0.16 0.03 265 / 0.7)",
             border: "1px solid oklch(1 0 0 / 0.08)",

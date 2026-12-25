@@ -1,13 +1,19 @@
+import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import FloatingContactAssistant from "./FloatingContactAssistant";
 
-export default function Layout() {
+export default function Layout({ onReady }) {
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
+
   return (
     <div
       id="top"
-      className="relative min-h-screen bg-background text-foreground overflow-x-hidden"
+      className="glossy-shell relative min-h-screen text-foreground overflow-x-hidden"
     >
       <Navbar />
 
@@ -16,6 +22,7 @@ export default function Layout() {
       </main>
 
       <Footer />
+      <FloatingContactAssistant />
     </div>
   );
 }

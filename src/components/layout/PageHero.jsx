@@ -9,12 +9,13 @@ export default function PageHero({
   imageAlt,
   imageFit = "cover",
   visual = "orbit",
+  visualContent,
   children,
 }) {
   const imageFitClass = imageFit === "contain" ? "object-contain" : "object-cover";
 
   return (
-    <section className="relative isolate overflow-hidden border-b border-white/10 bg-white/1.5">
+    <section className="brand-surface glossy-divider relative isolate overflow-hidden border-b">
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-20" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-14 pt-9 sm:px-8 sm:pb-20 sm:pt-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16 lg:px-10 lg:pb-24 lg:pt-16">
         <motion.div
@@ -35,7 +36,9 @@ export default function PageHero({
           transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
           className="relative mx-auto w-full max-w-xl lg:ml-auto"
         >
-          {visual === "image" ? (
+          {visualContent ? (
+            visualContent
+          ) : visual === "image" ? (
             <div className="relative overflow-hidden rounded-xl border border-white/10 bg-card/50 shadow-2xl">
               <img src={image} alt={imageAlt} loading="eager" fetchPriority="high" className={`aspect-4/3 w-full ${imageFitClass} object-center`} />
               <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />

@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, Compass, Layers3, Rocket } from "lucide-react
 import { Link } from "react-router-dom";
 import PageHero from "../components/layout/PageHero";
 import Seo from "../components/Seo";
+import { WorkPortfolioVisual } from "../components/visuals/PageStoryVisuals";
 
 const technologyGroups = [
   {
@@ -57,10 +58,10 @@ export default function ProjectsPage() {
     <div>
       <Seo
         title="Selected Work & Portfolio | TechVers"
-        description="Explore TechVers web, mobile, AI, commerce and SaaS projects, including the product decisions and technologies behind each delivery."
+        description="Explore TechVers portfolio projects across web development, mobile apps, CRM and ERP software, legal technology, e-commerce and digital growth, with the product decisions and technologies behind each delivery."
         canonical="https://techvers.in/work"
       />
-      <PageHero eyebrow="Selected work" title="Products shipped into the real world." description="Explore platforms, mobile experiences, workflow systems and AI products built for teams that need technology to perform in the hands of real users.">
+      <PageHero eyebrow="Selected work" title="Digital products shaped around real work." description="Explore TechVers web development, mobile app, CRM, legal technology and digital growth projects. Each example shows how product goals, user needs and the right technology come together." visualContent={<WorkPortfolioVisual />}>
         <Link to="/contact#contact" className="btn-cyan inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold">Start a project <ArrowRight size={16} /></Link>
         <a href="#projects" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-5 text-sm font-semibold transition-colors hover:border-cyan/50 hover:text-cyan">Explore projects</a>
       </PageHero>

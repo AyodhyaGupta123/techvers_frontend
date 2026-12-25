@@ -134,19 +134,19 @@ function TechnologyCard({ technology, index, groupIndex, prefersReducedMotion })
             }
       }
       style={{ "--technology-color": technology.color }}
-      className="group relative isolate flex min-h-14 items-center gap-2 overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.018] px-2 py-2.5 transition-colors duration-300 hover:bg-white/[0.035]"
+      className="group relative isolate flex min-h-12 items-center gap-2 overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.018] px-2 py-1.5 transition-colors duration-300 hover:bg-white/[0.035]"
     >
       <span
         className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.035] via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
-      <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/[0.07] bg-black/20 transition-colors duration-300 group-hover:border-white/[0.12]">
+      <span className="relative grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-white/[0.07] bg-black/20 transition-colors duration-300 group-hover:border-white/[0.12]">
         <Icon
           aria-hidden="true"
-          className="h-4 w-4 opacity-90 transition-transform duration-300 group-hover:scale-110"
+          className="h-3.5 w-3.5 opacity-90 transition-transform duration-300 group-hover:scale-110"
           style={{ color: technology.color }}
         />
       </span>
-      <span className="relative min-w-0 flex-1 whitespace-nowrap text-[11px] font-medium leading-tight text-muted-foreground transition-colors duration-200 group-hover:text-foreground">
+      <span className="relative min-w-0 flex-1 whitespace-nowrap text-[10px] font-medium leading-tight text-muted-foreground transition-colors duration-200 group-hover:text-foreground sm:text-[11px]">
         {technology.name}
       </span>
     </motion.article>
@@ -216,7 +216,7 @@ function TechnologyOrbit({ prefersReducedMotion }) {
       </motion.div>
 
       <motion.div
-        className="absolute left-1/2 top-1/2 grid h-32 w-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-cyan/20 bg-[radial-gradient(circle_at_35%_30%,oklch(0.24_0.06_245/0.95),oklch(0.13_0.04_255/0.98))] shadow-[0_0_75px_-32px_oklch(0.82_0.15_200/0.5)] sm:h-36 sm:w-36"
+        className="absolute left-1/2 top-1/2 grid h-32 w-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-cyan/20 bg-[radial-gradient(circle_at_35%_30%,oklch(0.24_0.06_245/0.95),oklch(0.13_0.04_255/0.98))] shadow-[0_0_75px_-32px_oklch(0.72_0.19_48/0.5)] sm:h-36 sm:w-36"
         animate={shouldAnimate ? { scale: [1, 1.035, 1] } : undefined}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       >
@@ -241,11 +241,11 @@ function TechnologyGroupCard({ group, index, prefersReducedMotion }) {
   const categoryColor = group.technologies[0].color;
   const spanClass =
     index < 2
-      ? "lg:col-span-3"
+      ? "lg:col-span-3 xl:col-span-6"
       : index === 4
-        ? "sm:col-span-2 lg:col-span-2"
-        : "lg:col-span-2";
-  const toolsGridClass = index < 2 ? "grid-cols-2 lg:grid-cols-3" : "grid-cols-2";
+        ? "sm:col-span-2 lg:col-span-2 xl:col-span-4"
+        : "lg:col-span-2 xl:col-span-4";
+  const toolsGridClass = index < 2 ? "grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "grid-cols-2";
 
   return (
     <motion.article
@@ -289,11 +289,11 @@ function TechnologyGroupCard({ group, index, prefersReducedMotion }) {
         </span>
       </div>
 
-      <p className="relative mt-4 max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">
+      <p className="relative mt-3 max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">
         {group.description}
       </p>
 
-      <div className={`relative mt-5 grid gap-2 ${toolsGridClass}`}>
+      <div className={`relative mt-4 grid gap-2 ${toolsGridClass}`}>
         {group.technologies.map((technology, technologyIndex) => (
           <TechnologyCard
             key={technology.name}
@@ -316,7 +316,7 @@ export default function Technologies() {
   );
 
   return (
-    <section id="technologies" className="relative isolate overflow-hidden border-y border-white/6 bg-[oklch(0.12_0.035_255)] py-16 sm:py-20 lg:py-24">
+    <section id="technologies" className="brand-surface-alt brand-divider relative isolate overflow-hidden border-y py-16 sm:py-20 lg:py-24">
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.14]" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-cyan/[0.035] to-transparent" />
       <motion.div
@@ -377,7 +377,7 @@ export default function Technologies() {
           </motion.div>
         </div>
 
-        <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-12 lg:grid-cols-6">
+        <div className="mt-9 grid grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-12 lg:grid-cols-6 xl:grid-cols-12">
           {technologyGroups.map((group, index) => (
             <TechnologyGroupCard
               key={group.label}

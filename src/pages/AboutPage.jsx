@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, BrainCircuit, Check, Code2, Database, Smartphone, Target, Users } from "lucide-react";
 import { Link } from "react-router-dom";
+import Seo from "../components/Seo";
 
 const values = [
   ["01", "Outcome first", "We connect every design and engineering decision to a measurable business outcome."],
@@ -22,10 +23,22 @@ const technologyAreas = [
   { icon: Database, label: "Data platforms", stack: "MongoDB · PostgreSQL · REST APIs" },
 ];
 
+const projectExamples = [
+  { label: "CRM & business workflows", name: "Cinfy.co", description: "A connected CRM and lead-generation platform built around sales pipeline and day-to-day operations.", icon: Database, accent: "text-cyan" },
+  { label: "Legal technology", name: "Get Your Lawyers", description: "A legal workflow platform bringing case, contract and compliance work into a shared product experience.", icon: BrainCircuit, accent: "text-orange-300" },
+  { label: "Digital growth", name: "DigiRank360", description: "A digital marketing agency website designed to make services clear and give visitors a direct path to enquire.", icon: Target, accent: "text-violet-300" },
+];
+
 export default function AboutPage() {
+  const reduceMotion = useReducedMotion();
   return (
     <div className="relative overflow-hidden">
-      <section className="relative isolate overflow-hidden border-b border-white/10 bg-white/1.5">
+      <Seo
+        title="About TechVers | Software Development & Digital Product Studio"
+        description="Meet TechVers, a digital product and software development studio led by Ayodhya Gupta. We build web and mobile products, CRM platforms, AI workflows and digital experiences for growing teams."
+        canonical="https://techvers.in/about"
+      />
+      <section className="brand-surface glossy-divider relative isolate overflow-hidden border-b">
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-15" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-10 lg:pb-24 lg:pt-16">
           <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: "easeOut" }}>
@@ -62,6 +75,33 @@ export default function AboutPage() {
             <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">Ayodhya leads TechVers with a simple belief: good technology should make difficult work feel simpler. He works across product strategy, architecture and delivery to help teams launch useful software without losing sight of people, performance or maintainability.</p>
             <div className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">{founderHighlights.map((item) => <div key={item} className="flex items-start gap-2 text-sm text-muted-foreground"><Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />{item}</div>)}</div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="relative border-b border-white/10 bg-white/[0.015]">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-18 lg:px-10 lg:py-20">
+          <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }} className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-cyan"><span className="h-px w-7 bg-cyan" /> Our work, in context</p>
+              <h2 className="mt-4 font-display text-3xl font-bold leading-tight sm:text-4xl">Different industries. Useful digital products.</h2>
+            </div>
+            <Link to="/work" className="inline-flex min-h-10 w-fit items-center gap-2 text-sm font-semibold text-cyan transition-colors hover:text-foreground">Explore selected work <ArrowRight size={15} /></Link>
+          </motion.div>
+
+          <div className="grid gap-3 md:grid-cols-3 sm:gap-4">
+            {projectExamples.map(({ label, name, description, icon: Icon, accent }, index) => (
+              <motion.article key={name} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-30px" }} transition={{ duration: 0.42, delay: index * 0.08 }} className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[linear-gradient(145deg,rgba(255,255,255,0.045),rgba(255,255,255,0.012))] p-5 transition duration-300 hover:-translate-y-1 hover:border-white/15 sm:p-6">
+                <div className="flex items-start justify-between gap-4"><span className={`grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.025] ${accent}`}><Icon size={19} /></span><span className="font-mono text-[10px] text-muted-foreground">0{index + 1}</span></div>
+                <p className="mt-6 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{label}</p>
+                <h3 className="mt-2 font-display text-xl font-bold">{name}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                <div aria-hidden="true" className="mt-6 flex items-center gap-1.5">
+                  {[0, 1, 2, 3, 4].map((step) => <motion.span key={step} className={`h-1 rounded-full ${step < index + 3 ? "bg-cyan/70" : "bg-white/10"}`} animate={reduceMotion ? undefined : { opacity: [0.45, 1, 0.45] }} transition={{ duration: 2.2, repeat: Infinity, delay: step * 0.16 }} style={{ width: step === 0 || step === 4 ? 18 : 28 }} />)}
+                  <span className="ml-2 font-mono text-[8px] uppercase tracking-wider text-muted-foreground">Product thinking</span>
+                </div>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </section>
 

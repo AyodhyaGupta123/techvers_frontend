@@ -2,14 +2,17 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   ArrowRight,
-  Check,
   CheckCircle2,
   MessageCircle,
   MoveUpRight,
 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import services from "../data/services";
+import serviceEditorial from "../data/serviceEditorial";
+import serviceGroups from "../data/serviceGroups";
 import Seo from "../components/Seo";
+import ServiceIllustration from "../components/services/ServiceIllustration";
+import ServiceHeroArtwork from "../components/services/ServiceHeroArtwork";
 
 const whatsappUrl =
   "https://wa.me/919682780369?text=Hello%20TechVers%2C%20I%20want%20to%20discuss%20a%20project.";
@@ -55,112 +58,21 @@ const revealDirections = [
 ];
 
 const serviceVisualMotion = {
-  "web-development": {
-    ring: { rotate: [0, 360] },
-    icon: { y: [0, -7, 0] },
-    ringDuration: 34,
-    iconDuration: 4.2,
-    haloDuration: 5.5,
-  },
-  "mobile-app-development": {
-    ring: { rotate: [0, -360] },
-    icon: { y: [0, -10, 0], rotate: [-4, 4, -4] },
-    ringDuration: 42,
-    iconDuration: 4.6,
-    haloDuration: 6,
-  },
-  "software-development": {
-    ring: { scale: [1, 1.08, 1] },
-    icon: { scale: [1, 1.08, 1] },
-    ringDuration: 5.5,
-    iconDuration: 3.8,
-    haloDuration: 5,
-    ringEase: "easeInOut",
-  },
-  "social-media-marketing": {
-    ring: { rotate: [0, 180, 360] },
-    icon: { x: [0, 7, 0], y: [0, -5, 0] },
-    ringDuration: 28,
-    iconDuration: 4.4,
-    haloDuration: 5.8,
-  },
-  "meta-ads": {
-    ring: { rotate: [0, -360], scale: [1, 1.05, 1] },
-    icon: { scale: [1, 1.12, 1] },
-    ringDuration: 32,
-    iconDuration: 3.6,
-    haloDuration: 4.8,
-    ringEase: "easeInOut",
-  },
-  "video-editing": {
-    ring: { rotate: [0, 360] },
-    icon: { x: [-8, 8, -8], rotate: [-2, 2, -2] },
-    ringDuration: 40,
-    iconDuration: 3.4,
-    haloDuration: 5.2,
-  },
-  "ai-solutions": {
-    ring: { scale: [0.94, 1.1, 0.94], rotate: [0, 180, 360] },
-    icon: { scale: [1, 1.1, 1], rotate: [0, 5, 0] },
-    ringDuration: 7,
-    iconDuration: 4.2,
-    haloDuration: 4.5,
-    ringEase: "easeInOut",
-  },
-  "whatsapp-integration": {
-    ring: { scale: [1, 1.07, 1] },
-    icon: { y: [0, -12, 0] },
-    ringDuration: 6,
-    iconDuration: 3.2,
-    haloDuration: 4.8,
-    ringEase: "easeInOut",
-  },
-  "business-automation": {
-    ring: { rotate: [0, -360] },
-    icon: { x: [-6, 6, -6] },
-    ringDuration: 24,
-    iconDuration: 4.8,
-    haloDuration: 6.2,
-  },
-  "ai-chatbots": {
-    ring: { opacity: [0.35, 0.9, 0.35] },
-    icon: { scale: [1, 1.06, 1], opacity: [1, 0.78, 1] },
-    ringDuration: 4.2,
-    iconDuration: 2.8,
-    haloDuration: 3.8,
-    ringEase: "easeInOut",
-  },
-  "website-maintenance": {
-    ring: { scale: [1, 1.035, 1], rotate: [0, 0, 8, 0] },
-    icon: { rotate: [0, 0, 5, 0] },
-    ringDuration: 6.5,
-    iconDuration: 5,
-    haloDuration: 5.6,
-    ringEase: "easeInOut",
-  },
-  "seo-digital-marketing": {
-    ring: { rotate: [0, 360] },
-    icon: { scale: [1, 1.07, 1] },
-    ringDuration: 12,
-    iconDuration: 4.5,
-    haloDuration: 5,
-  },
-  "ecommerce-development": {
-    ring: { rotate: [0, -360] },
-    icon: { x: [0, 5, 0], y: [0, -8, 0] },
-    ringDuration: 36,
-    iconDuration: 3.8,
-    haloDuration: 5.4,
-  },
-  "branding-graphic-design": {
-    ring: { rotate: [0, 90, 180, 270, 360] },
-    icon: { rotate: [0, -6, 6, 0], scale: [1, 1.04, 1] },
-    ringDuration: 46,
-    iconDuration: 4.8,
-    haloDuration: 6.4,
-  },
+  "web-development": { iconDuration: 4.2 },
+  "mobile-app-development": { iconDuration: 4.6 },
+  "software-development": { iconDuration: 3.8 },
+  "social-media-marketing": { iconDuration: 4.4 },
+  "meta-ads": { iconDuration: 3.6 },
+  "video-editing": { iconDuration: 3.4 },
+  "ai-solutions": { iconDuration: 4.2 },
+  "whatsapp-integration": { iconDuration: 3.2 },
+  "business-automation": { iconDuration: 4.8 },
+  "ai-chatbots": { iconDuration: 2.8 },
+  "website-maintenance": { iconDuration: 5 },
+  "seo-digital-marketing": { iconDuration: 4.5 },
+  "ecommerce-development": { iconDuration: 3.8 },
+  "branding-graphic-design": { iconDuration: 4.8 },
 };
-
 function revealProps(reduceMotion, delay = 0, direction = 0) {
   const offset = revealDirections[direction % revealDirections.length];
 
@@ -199,6 +111,13 @@ export default function ServiceDetailPage() {
   }
 
   const Icon = service.icon;
+  const editorial = serviceEditorial[service.slug];
+  const serviceGroup = serviceGroups.find((group) => group.slugs.includes(service.slug));
+  const illustrationKind = serviceGroup?.id === "ai-automation"
+    ? "ai"
+    : serviceGroup?.id === "digital-growth"
+      ? "growth"
+      : "product";
   const serviceIndex = services.findIndex((item) => item.slug === service.slug);
   const visualMotion =
     serviceVisualMotion[service.slug] || serviceVisualMotion["web-development"];
@@ -209,10 +128,37 @@ export default function ServiceDetailPage() {
   return (
     <main className="relative overflow-hidden">
       <Seo
-        title={`${service.navLabel} Services | TechVers`}
-        description={service.intro}
+        title={editorial.seoTitle}
+        description={editorial.seoDescription}
         canonical={`https://techvers.in/services/${service.slug}`}
       />
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: service.navLabel,
+          serviceType: service.eyebrow,
+          description: editorial.seoDescription,
+          url: `https://techvers.in/services/${service.slug}`,
+          provider: {
+            "@type": "Organization",
+            name: "TechVers",
+            url: "https://techvers.in",
+          },
+          areaServed: "Worldwide",
+        })}
+      </script>
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://techvers.in/" },
+            { "@type": "ListItem", position: 2, name: "Services", item: "https://techvers.in/services" },
+            { "@type": "ListItem", position: 3, name: service.navLabel, item: `https://techvers.in/services/${service.slug}` },
+          ],
+        })}
+      </script>
       <section className="relative isolate overflow-hidden border-b border-white/10">
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-20" />
         <div className="pointer-events-none absolute -right-36 top-16 h-96 w-96 rounded-full bg-cyan/10 blur-[120px]" />
@@ -224,13 +170,13 @@ export default function ServiceDetailPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
           >
-            <div className="mb-8 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+            <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
               <Link className="transition-colors hover:text-cyan" to="/services">
                 Services
               </Link>
               <span className="text-white/25">/</span>
               <span className="text-cyan">{service.navLabel}</span>
-            </div>
+            </nav>
 
             <p className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan">
               <span className="h-px w-8 bg-cyan" />
@@ -268,90 +214,7 @@ export default function ServiceDetailPage() {
             </a>
           </motion.div>
 
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.96, x: 14 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
-            className="relative mx-auto w-full max-w-xl lg:ml-auto"
-          >
-            <div className="absolute -inset-5 rounded-[2rem] bg-cyan/5 blur-2xl" />
-            <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[linear-gradient(145deg,oklch(0.20_0.045_255/0.92),oklch(0.14_0.04_255/0.96))] p-5 shadow-[0_35px_100px_-40px_rgba(0,0,0,0.9)] sm:p-7">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_14px_var(--cyan)]" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    TechVers / Service overview
-                  </span>
-                </div>
-                <span className="font-mono text-[10px] text-white/35">01—04</span>
-              </div>
-
-              <div className="relative mt-6 flex min-h-64 items-center justify-center overflow-hidden rounded-2xl border border-white/[0.07] bg-black/10">
-                <motion.div
-                  className="absolute h-56 w-56 rounded-full border border-dashed border-cyan/[0.18]"
-                  animate={reduceMotion ? undefined : visualMotion.ring}
-                  transition={{
-                    duration: visualMotion.ringDuration,
-                    repeat: Infinity,
-                    ease: visualMotion.ringEase || "linear",
-                  }}
-                />
-                <div className="absolute h-40 w-40 rounded-full border border-white/[0.08]" />
-                <div className="absolute h-24 w-24 rounded-full border border-white/[0.1]" />
-                <motion.div
-                  className="absolute h-52 w-52 rounded-full opacity-20 blur-3xl"
-                  animate={reduceMotion ? undefined : {
-                    opacity: [0.12, 0.26, 0.12],
-                    scale: [0.92, 1.08, 0.92],
-                  }}
-                  transition={{
-                    duration: visualMotion.haloDuration,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  style={{ backgroundColor: service.color }}
-                />
-                <motion.div
-                  animate={reduceMotion ? undefined : visualMotion.icon}
-                  transition={{
-                    duration: visualMotion.iconDuration,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="relative grid h-24 w-24 place-items-center rounded-3xl border border-white/15 bg-background/80 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur"
-                  style={{ color: service.color }}
-                >
-                  <Icon size={42} strokeWidth={1.4} />
-                  <span className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full border border-cyan/30 bg-background text-cyan">
-                    <Check size={14} />
-                  </span>
-                </motion.div>
-                <span className="absolute left-4 top-5 rounded-full border border-white/10 bg-background/80 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground sm:left-8 sm:top-8">
-                  Strategy
-                </span>
-                <span className="absolute bottom-5 left-5 rounded-full border border-white/10 bg-background/80 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground sm:bottom-8 sm:left-9">
-                  Experience
-                </span>
-                <span className="absolute right-4 top-10 rounded-full border border-white/10 bg-background/80 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground sm:right-8">
-                  Technology
-                </span>
-                <span className="absolute bottom-6 right-5 rounded-full border border-white/10 bg-background/80 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground sm:bottom-8 sm:right-10">
-                  Delivery
-                </span>
-              </div>
-
-              <div className="mt-5 grid grid-cols-3 gap-2">
-                {service.tags.slice(0, 3).map((tag) => (
-                  <div
-                    key={tag}
-                    className="truncate rounded-lg border border-white/[0.08] bg-white/[0.025] px-3 py-2.5 text-center font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground"
-                  >
-                    {tag}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+          <ServiceHeroArtwork service={service} serviceIndex={serviceIndex} visualMotion={visualMotion} />
         </div>
       </section>
 
@@ -412,6 +275,61 @@ export default function ServiceDetailPage() {
               ))}
             </div>
           </motion.article>
+        </div>
+      </section>
+
+      <section className="border-b border-white/10 bg-[linear-gradient(145deg,oklch(0.16_0.04_258/0.7),oklch(0.12_0.035_258/0.75))]">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 sm:py-18 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14 lg:px-10 lg:py-20">
+          <motion.div
+            {...revealProps(reduceMotion, 0, serviceIndex + 2)}
+            className="max-w-xl"
+          >
+            <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">
+              <span className="h-px w-6 bg-cyan" /> A practical example
+            </p>
+            <h2 className="mt-4 font-display text-2xl font-bold sm:text-3xl">
+              What this service can look like.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {editorial.example}
+            </p>
+            <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground/75">
+              This is an illustrative scenario to show how the service could fit a real business workflow.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-3 sm:grid-cols-[0.85fr_1.15fr]">
+            <ServiceIllustration
+              service={service}
+              color={service.color}
+              kind={illustrationKind}
+              index={serviceIndex}
+            />
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-background/55 p-4 sm:p-5">
+              <div className="absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${service.color}, transparent)` }} />
+              <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Example workflow</span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.1em]" style={{ color: service.color }}>
+                  <span className="pulse-dot h-1.5 w-1.5 rounded-full" style={{ backgroundColor: service.color }} />
+                  {service.navLabel}
+                </span>
+              </div>
+              <div className="relative mt-4 grid gap-2">
+                {editorial.exampleSteps.map((step, index) => (
+                  <motion.div
+                    key={step}
+                    {...revealProps(reduceMotion, index * 0.05, serviceIndex + index + 3)}
+                    className="relative flex min-h-11 items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-2.5 sm:pl-4"
+                  >
+                    <span className="relative z-10 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-white/10 bg-background font-mono text-[8px]" style={{ color: service.color }}>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[11px] font-medium leading-snug text-foreground/85">{step}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

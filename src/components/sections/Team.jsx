@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import SectionHeader from "../sections/SectionHeader";
 import { Briefcase, Award, ShieldCheck, Users, Sparkles, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const team = [
   {
@@ -19,7 +20,7 @@ const team = [
     name: "Ayodhya Gupta",
     role: "Founder & Lead Engineer",
     badge: "Founder",
-    badgeColor: "oklch(0.65 0.20 250)",
+    badgeColor: "oklch(0.82 0.16 72)",
     category: "Executive Leadership",
     tags: ["Strategy", "Full-Stack", "System Architecture", "Cloud Scale"],
     bio: "Driving the corporate vision, technological standardisation, and core engineering product pipelines. Expert in scalable systems architecture, high-performance web frameworks, and directing multi-disciplinary tech units towards rapid market execution.",
@@ -32,7 +33,7 @@ const team = [
     name: "Ravi Pandey",
     role: "Cyber Security & Forensics Expert",
     badge: "Cybersecurity Specialist",
-    badgeColor: "oklch(0.65 0.20 250)",
+    badgeColor: "oklch(0.82 0.16 72)",
     category: "Security & Compliance",
     tags: ["Cyber Forensics", "VAPT & Audit", "Network Security", "Compliance"],
     bio: "Protecting critical digital assets through comprehensive Vulnerability Assessment & Penetration Testing (VAPT), security audits, advanced forensic investigations, and enterprise-grade infrastructure compliance frameworks.",
@@ -56,7 +57,7 @@ const team = [
     name: "Vansh Sahu",
     role: "Video Editor",
     badge: "Creative Specialist",
-    badgeColor: "oklch(0.65 0.20 250)",
+    badgeColor: "oklch(0.82 0.16 72)",
     category: "Creative Media",
     tags: ["Premiere Pro", "After Effects", "DaVinci Resolve", "Motion Graphics"],
     bio: "Specializing in dynamic motion graphics, cinematic color grading, and seamless digital editing using advanced industry software suites. Brings creative concepts to life with meticulous attention to pacing and visual aesthetics.",
@@ -102,14 +103,14 @@ const team = [
     },
 ];
 
-export default function Team() {
+export default function Team({ showCta = true }) {
   return (
-    <section id="team" className="relative py-32 bg-background overflow-hidden">
+    <section id="team" className="brand-surface-alt brand-divider relative overflow-hidden border-y py-16 sm:py-20 lg:py-24">
       {/* Background Decorative Grids */}
       <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative mx-auto max-w-7xl px-6">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         
         {/* Section Header */}
         <SectionHeader
@@ -121,7 +122,7 @@ export default function Team() {
 
 
         {/* Team Grid */}
-        <div className="mx-auto mt-20 grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
           {team.map((m, i) => {
             const tint = m.badgeColor.replace(")", " / 0.15)");
             return (
@@ -211,8 +212,7 @@ export default function Team() {
           })}
         </div>
 
-        {/* Bottom Call to Action Section to lengthen & boost engagement */}
-        <motion.div 
+        {showCta ? <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -243,7 +243,13 @@ export default function Team() {
               </a>
             </div>
           </div>
-        </motion.div>
+        </motion.div> : (
+          <div className="mt-7 flex justify-center sm:mt-9">
+            <Link to="/team" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/12 bg-white/[0.025] px-5 text-sm font-semibold text-foreground transition-colors hover:border-cyan/30 hover:text-cyan">
+              Meet the full team <ArrowRight size={15} />
+            </Link>
+          </div>
+        )}
 
       </div>
     </section>

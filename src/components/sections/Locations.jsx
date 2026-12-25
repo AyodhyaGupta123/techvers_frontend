@@ -11,7 +11,7 @@ const offices = [
     leader: "Ayodhya Gupta",
     designation: "Business Lead | Head of Operations",
     image: "/images/team/img2.jpeg",
-    accent: "oklch(0.65 0.20 250)",
+    accent: "oklch(0.82 0.16 72)",
   },
   {
     city: "Gorakhpur",
@@ -21,7 +21,7 @@ const offices = [
     leader: "Er. Prabhakar Panday",
     designation: "Technical Lead & Managing Director",
     image: "/images/team/gorakhpur.png",
-    accent: "oklch(0.82 0.15 200)",
+    accent: "oklch(0.72 0.19 48)",
   },
   
   {
@@ -53,7 +53,7 @@ export default function Locations({ leaderPage = false }) {
   const networkOffices = leaderPage ? displayedOffices.slice(1) : displayedOffices;
 
   return (
-    <section id="locations" className={`relative overflow-hidden bg-background ${leaderPage ? "py-16 sm:py-24" : "py-24 sm:py-28"}`}>
+    <section id="locations" className={`brand-surface-alt brand-divider relative overflow-hidden border-y ${leaderPage ? "py-16 sm:py-24" : "py-24 sm:py-28"}`}>
       <div className="absolute inset-0 bg-grid opacity-15" />
       <div className="relative mx-auto max-w-7xl px-6">
         {leaderPage ? (

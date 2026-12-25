@@ -34,7 +34,7 @@ function Counter({ to, suffix }) {
 
 export default function Stats() {
   return (
-    <section className="relative border-y border-white/10 bg-[#0a0a0a]">
+    <section className="brand-surface brand-divider relative border-y">
       <div className="mx-auto grid max-w-7xl grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
         {stats.map((s, i) => (
           <motion.div

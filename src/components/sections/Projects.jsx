@@ -93,7 +93,7 @@ export default function Projects() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="projects" className="relative isolate overflow-hidden bg-background py-24 sm:py-28">
+    <section id="projects" className="brand-surface brand-divider relative isolate overflow-hidden border-y py-24 sm:py-28">
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.08]" />
       <div className="pointer-events-none absolute left-[-16rem] top-1/3 h-96 w-96 rounded-full bg-cyan/[0.055] blur-[140px]" />
       <div className="pointer-events-none absolute right-[-14rem] bottom-16 h-96 w-96 rounded-full bg-blue-500/[0.055] blur-[140px]" />
@@ -114,7 +114,7 @@ export default function Projects() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6, delay: (i % 3) * 0.08 }}
             whileHover={prefersReducedMotion ? undefined : { y: -8 }}
-            className="group relative isolate flex min-h-[32rem] flex-col overflow-hidden rounded-[1.35rem] border border-white/[0.09] bg-[linear-gradient(145deg,rgba(255,255,255,0.055),rgba(255,255,255,0.018)_52%,rgba(255,255,255,0.03))] shadow-[0_22px_70px_-48px_rgba(0,0,0,0.95)] backdrop-blur-xl transition-all duration-500 hover:border-cyan/25 hover:shadow-[0_28px_80px_-38px_oklch(0.82_0.15_200/0.24)]"
+            className="group relative isolate flex min-h-[32rem] flex-col overflow-hidden rounded-[1.35rem] border border-white/[0.09] bg-[linear-gradient(145deg,rgba(255,255,255,0.055),rgba(255,255,255,0.018)_52%,rgba(255,255,255,0.03))] shadow-[0_22px_70px_-48px_rgba(0,0,0,0.95)] backdrop-blur-xl transition-all duration-500 hover:border-cyan/25 hover:shadow-[0_28px_80px_-38px_oklch(0.72_0.19_48/0.24)]"
           >
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(34,211,238,0.055),transparent_35%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
             <div

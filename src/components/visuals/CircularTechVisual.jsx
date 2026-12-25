@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 const orbitNodes = [
-  { label: "Web", icon: Code2, color: "oklch(0.82 0.15 200)" },
+  { label: "Web", icon: Code2, color: "oklch(0.72 0.19 48)" },
   { label: "AI", icon: Sparkles, color: "oklch(0.75 0.18 305)" },
   { label: "Cloud", icon: Cloud, color: "oklch(0.72 0.18 250)" },
   { label: "Mobile", icon: Smartphone, color: "oklch(0.78 0.17 155)" },
@@ -20,6 +20,7 @@ const orbitNodes = [
   { label: "Data", icon: Database, color: "oklch(0.78 0.16 220)" },
   { label: "Design", icon: Palette, color: "oklch(0.76 0.18 55)" },
   { label: "Systems", icon: Layers3, color: "oklch(0.72 0.18 210)" },
+  { label: "Marketing", icon: Layers3, color: "oklch(0.72 0.18 210)" },
 ];
 
 export default function CircularTechVisual({ className = "" }) {
@@ -80,7 +81,7 @@ export default function CircularTechVisual({ className = "" }) {
       </motion.div>
 
       <motion.div
-        className="absolute left-1/2 top-1/2 grid h-32 w-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-cyan/20 bg-[radial-gradient(circle_at_35%_30%,oklch(0.24_0.06_245/0.95),oklch(0.13_0.04_255/0.98))] shadow-[0_0_75px_-32px_oklch(0.82_0.15_200/0.5)] sm:h-36 sm:w-36"
+        className="absolute left-1/2 top-1/2 grid h-32 w-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-cyan/20 bg-[radial-gradient(circle_at_35%_30%,oklch(0.24_0.06_245/0.95),oklch(0.13_0.04_255/0.98))] shadow-[0_0_75px_-32px_oklch(0.72_0.19_48/0.5)] sm:h-36 sm:w-36"
         animate={shouldAnimate ? { scale: [1, 1.035, 1] } : undefined}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       >
